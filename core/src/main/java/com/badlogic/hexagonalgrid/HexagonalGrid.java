@@ -24,7 +24,6 @@ public class HexagonalGrid extends ApplicationAdapter implements InputProcessor 
     private float hexWidth = 64;
     private float hexHeight = 55;
     private SpriteBatch batch;
-    private BitmapFont font;
     private Texture warlock;
 
     @Override
@@ -55,7 +54,6 @@ public class HexagonalGrid extends ApplicationAdapter implements InputProcessor 
         renderer = new HexagonalTiledMapRenderer(tiledMap);
 
         batch = new SpriteBatch();
-        font = new BitmapFont();
         warlock = new Texture("warlock.png");
 
 
@@ -70,6 +68,7 @@ public class HexagonalGrid extends ApplicationAdapter implements InputProcessor 
 
         // Update the camera
         camera.update();
+
 
         // Render the map
         renderer.setView(camera);
@@ -112,8 +111,8 @@ public class HexagonalGrid extends ApplicationAdapter implements InputProcessor 
         tiledMap.dispose();
         renderer.dispose();
         batch.dispose();
-        font.dispose();
     }
+
 
     @Override public boolean keyDown(int keycode) { return false; }
     @Override public boolean keyUp(int keycode) { return false; }
