@@ -5,28 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f1d4e5f6-b6e7-4412-85cc-a5cad44e8c3c" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/hexagonalboard/README.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hexagonalboard/assets/assets.txt" beforeDir="false" afterPath="$PROJECT_DIR$/hexagonalboard/assets/assets.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/hexagonalboard/build.gradle" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hexagonalboard/build/reports/problems/problems-report.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hexagonalboard/core/build.gradle" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hexagonalboard/core/build/tmp/jar/MANIFEST.MF" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hexagonalboard/gradle.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hexagonalboard/gradle/wrapper/gradle-wrapper.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hexagonalboard/gradle/wrapper/gradle-wrapper.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hexagonalboard/gradlew" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hexagonalboard/gradlew.bat" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hexagonalboard/lwjgl3/build.gradle" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hexagonalboard/lwjgl3/build/tmp/jar/MANIFEST.MF" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hexagonalboard/lwjgl3/icons/logo.icns" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hexagonalboard/lwjgl3/icons/logo.ico" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hexagonalboard/lwjgl3/icons/logo.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hexagonalboard/lwjgl3/nativeimage.gradle" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hexagonalboard/lwjgl3/src/main/resources/libgdx128.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hexagonalboard/lwjgl3/src/main/resources/libgdx16.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hexagonalboard/lwjgl3/src/main/resources/libgdx32.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hexagonalboard/lwjgl3/src/main/resources/libgdx64.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hexagonalboard/settings.gradle" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -92,27 +71,27 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ASKED_MARK_IGNORED_FILES_AS_EXCLUDED": "true",
-    "Gradle.C:/Users/explo/OneDrive/Documents/GitHub/COMP20050-SEP2-Group-15/hexagonalboard/build.gradle.executor": "Run",
-    "Gradle.hexagonalboard [build].executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "main",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/explo/OneDrive/Documents/UCD/Second Year/Trimester 2/Software  Engineering/GAmeTEsting",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Libraries",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_MARK_IGNORED_FILES_AS_EXCLUDED&quot;: &quot;true&quot;,
+    &quot;Gradle.C:/Users/explo/OneDrive/Documents/GitHub/COMP20050-SEP2-Group-15/hexagonalboard/build.gradle.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.hexagonalboard [build].executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/explo/OneDrive/Documents/UCD/Second Year/Trimester 2/Software  Engineering/GAmeTEsting&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Libraries&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="hexagonalboard [build]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
@@ -190,6 +169,8 @@
       <workItem from="1740324513904" duration="35000" />
       <workItem from="1740331424081" duration="86000" />
       <workItem from="1740331519258" duration="175000" />
+      <workItem from="1740331880393" duration="8000" />
+      <workItem from="1740334507538" duration="9000" />
     </task>
     <servers />
   </component>
