@@ -2,6 +2,9 @@ package com.badlogic.hexagonalgrid;
 
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TiledMapTileSet;
 import com.badlogic.gdx.maps.tiled.TiledMapTile;
@@ -20,7 +23,9 @@ public class HexagonalGrid extends ApplicationAdapter implements InputProcessor 
     private OrthographicCamera camera;
     private float hexWidth = 64;
     private float hexHeight = 55;
-
+    private SpriteBatch batch;
+    private BitmapFont font;
+    private Texture warlock;
 
     @Override
     public void create() {
@@ -49,6 +54,11 @@ public class HexagonalGrid extends ApplicationAdapter implements InputProcessor 
 
         renderer = new HexagonalTiledMapRenderer(tiledMap);
 
+        batch = new SpriteBatch();
+        font = new BitmapFont();
+        warlock = new Texture("warlock.png");
+
+
         Gdx.input.setInputProcessor(this);
     }
 
@@ -64,6 +74,11 @@ public class HexagonalGrid extends ApplicationAdapter implements InputProcessor 
         // Render the map
         renderer.setView(camera);
         renderer.render();
+
+        batch.begin();
+        batch.draw(warlock,10,20);
+
+        batch.end();
     }
 
 
@@ -96,6 +111,8 @@ public class HexagonalGrid extends ApplicationAdapter implements InputProcessor 
     public void dispose() {
         tiledMap.dispose();
         renderer.dispose();
+        batch.dispose();
+        font.dispose();
     }
 
     @Override public boolean keyDown(int keycode) { return false; }
