@@ -71,7 +71,6 @@ public class GUI implements Screen {
         camera.update();
 
         bgBatch = new SpriteBatch();
-        game.batch = new SpriteBatch();
         warlock = new Texture("warlock.png");
         background = new Texture("bg.png");
 
