@@ -1,0 +1,140 @@
+package com.badlogic.hexagonalgrid.view;
+
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.maps.tiled.TiledMap;
+import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
+import com.badlogic.gdx.maps.tiled.TmxMapLoader;
+import com.badlogic.gdx.maps.tiled.renderers.HexagonalTiledMapRenderer;
+import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.hexagonalgrid.HexagonalGrid;
+import com.badlogic.hexagonalgrid.controller.Controller;
+
+public class GUI implements Screen {
+
+    private HexagonalGrid game;
+    private Controller controller;
+
+    private TiledMap tiledMap;
+    private HexagonalTiledMapRenderer renderer;
+    private OrthographicCamera camera;
+
+    private Texture warlock;
+    private Texture background;
+    private FitViewport viewport;
+
+
+    private float mapPixelWidth;
+    private float mapPixelHeight;
+
+    private OrthographicCamera bgCamera;
+    private FitViewport bgViewport;
+    private SpriteBatch bgBatch;
+
+    public GUI( HexagonalGrid game) {
+        this.game = game;
+        float display_x = Gdx.graphics.getWidth();
+        float display_y = Gdx.graphics.getHeight();
+
+        bgCamera = new OrthographicCamera();
+        bgViewport = new FitViewport(1920, 1080, bgCamera);
+        bgCamera.setToOrtho(false,display_x, display_y);
+        bgCamera.update();
+
+
+        camera = new OrthographicCamera();
+        viewport = new FitViewport(1000 , 1000, camera);
+        camera.setToOrtho(false, display_x, display_y );
+
+
+
+        tiledMap = new TmxMapLoader().load("HexagonalGrid.tmx");
+
+        renderer = new HexagonalTiledMapRenderer(tiledMap);
+
+        TiledMapTileLayer layer = (TiledMapTileLayer) tiledMap.getLayers().get(0);
+        int mapWidthInTiles = layer.getWidth();
+        int mapHeightInTiles = layer.getHeight();
+
+        float tileWidth = layer.getTileWidth();   // from Tiled
+        float tileHeight = layer.getTileHeight(); // from Tiled
+
+
+        mapPixelWidth = mapWidthInTiles * tileWidth * 0.75f + (tileWidth * 0.25f);
+        mapPixelHeight = mapHeightInTiles * tileHeight;
+
+        camera.position.set(mapPixelWidth / 2f, mapPixelHeight / 2f, 0f);
+        camera.update();
+
+        bgBatch = new SpriteBatch();
+        game.batch = new SpriteBatch();
+        warlock = new Texture("warlock.png");
+        background = new Texture("bg.png");
+
+        this.controller = new Controller(camera);
+
+        Gdx.input.setInputProcessor(controller);
+    }
+
+    @Override
+    public void show() {
+
+    }
+
+    @Override
+    public void render(float v) {
+        Gdx.gl.glClearColor(0f, 0f, 0f, 1f);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+        bgViewport.apply();
+        bgCamera.update();
+        bgBatch.setProjectionMatrix(bgCamera.combined);
+        bgBatch.begin();
+        // Fill the entire bgViewport with the background texture
+        bgBatch.draw(background, 0, 0, bgViewport.getWorldWidth(), bgViewport.getWorldHeight());
+        bgBatch.end();
+
+        viewport.apply();
+        // Update the camera
+        camera.update();
+
+        // Render the map
+        renderer.setView(camera);
+        renderer.render();
+
+        game.batch.setProjectionMatrix(camera.combined);
+        game.batch.begin();
+        game.batch.draw(warlock,10,20);
+        game.batch.end();
+    }
+
+    @Override
+    public void resize(int width, int height) {
+        viewport.update(width, height);
+        bgViewport.update(width, height);
+    }
+
+    @Override
+    public void pause() {
+
+    }
+
+    @Override
+    public void resume() {
+
+    }
+
+    @Override
+    public void hide() {
+
+    }
+
+    @Override
+    public void dispose() {
+
+    }
+}
