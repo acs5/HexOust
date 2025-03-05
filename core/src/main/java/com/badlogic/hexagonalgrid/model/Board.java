@@ -10,7 +10,7 @@ public class Board {
         this.HexBoard = new ArrayList<HexCell>();
     }
 
-    //check if arraylist contains the object meaning its occupied
+   //check if arraylist contains the object meaning its occupied O(n) runtime will make faster
     public int occupied(int q, int r, int s) {
         if (HexBoard.contains(new HexCell (q, r, s, 1))) {
             return 1;
