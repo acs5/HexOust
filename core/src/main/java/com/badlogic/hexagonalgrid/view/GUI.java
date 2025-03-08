@@ -24,6 +24,7 @@ public class GUI implements Screen {
     private OrthographicCamera camera;
 
     private Texture warlock;
+    private Texture monster;
     private Texture background;
     private FitViewport viewport;
 
@@ -73,6 +74,7 @@ public class GUI implements Screen {
 
         bgBatch = new SpriteBatch();
         warlock = new Texture("warlock.png");
+        monster = new Texture("Goblin.png");
         background = new Texture("bg.png");
 
         this.controller = new Controller(camera);
@@ -108,7 +110,8 @@ public class GUI implements Screen {
 
         game.batch.setProjectionMatrix(camera.combined);
         game.batch.begin();
-        game.batch.draw(warlock,10,20);
+        game.batch.draw(warlock,10,20,100,75);
+        game.batch.draw(monster,500,20,100,80);
         game.batch.end();
     }
 
