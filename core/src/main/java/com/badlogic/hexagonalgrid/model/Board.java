@@ -5,10 +5,12 @@ import java.util.HashMap;
 public class Board {
     //hashmap to store the state of each cell with the cell coordinates as the key and the player type as the value
     public static HashMap<HexCell, Player> HexBoard = new HashMap<>();
+    private static int player;
 
     //constructor for board
     public Board() {
         this.HexBoard = new HashMap<>();
+
     }
 
     //check if a cell is occupied, returns the player object of who controlls the cell if occupied otherwise returns null if empty
@@ -16,14 +18,21 @@ public class Board {
         return HexBoard.get(cell);
     }
 
+    // changes player
+    public static void switchPlayer() {
+        player = (player == 1) ? 2 : 1;
+        System.out.println("This is now player " + player);
+    }
+
     //links a location in the hashmap to the player who made the move with the cell coordinates as the key
     public void move(HexCell cell, Player p) {
         HexBoard.put(cell, p);
+        switchPlayer();
     }
 }
 
 //old logic for board using arraylists, swapped to hashmaps to reduce runtime
-/* 
+/*
    //check if arraylist contains the object meaning its occupied O(n) runtime will make faster
     public int occupied(int q, int r, int s) {
         if (HexBoard.contains(new HexCell (q, r, s, 1))) {

@@ -3,6 +3,7 @@ package com.badlogic.hexagonalgrid.controller;
 import com.badlogic.gdx.InputProcessor;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.Vector3;
+import com.badlogic.hexagonalgrid.model.Board;
 
 public class Controller implements InputProcessor {
 
@@ -34,6 +35,7 @@ public class Controller implements InputProcessor {
 
         System.out.println("Clicked hex tile at: (" + tileX + ", " + tileY + ")");
 
+        Board.switchPlayer();
         return true;
     }
 
