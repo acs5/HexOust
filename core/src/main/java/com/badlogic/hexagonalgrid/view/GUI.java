@@ -67,6 +67,7 @@ public class GUI implements Screen {
         mapPixelWidth = mapWidthInTiles * tileWidth * 0.75f + (tileWidth * 0.25f);
         mapPixelHeight = mapHeightInTiles * tileHeight;
 
+
         camera.position.set(mapPixelWidth / 2f, mapPixelHeight / 2f, 0f);
         camera.update();
 
