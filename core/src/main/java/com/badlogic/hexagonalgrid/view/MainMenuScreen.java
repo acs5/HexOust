@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.hexagonalgrid.HexagonalGrid;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.hexagonalgrid.model.Board;
 
 
 public class MainMenuScreen implements Screen {
@@ -54,6 +55,7 @@ public class MainMenuScreen implements Screen {
             game.batch.draw(new_game, x-5, y, buttonWidth+10, buttonHeight+10);
             if(Gdx.input.isTouched()) {
                 this.dispose();
+                Board.switchPlayer();
                 game.setScreen(new GUI(game));
             }
         }else{

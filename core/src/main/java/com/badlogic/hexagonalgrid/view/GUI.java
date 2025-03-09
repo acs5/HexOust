@@ -13,6 +13,7 @@ import com.badlogic.gdx.maps.tiled.renderers.HexagonalTiledMapRenderer;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.hexagonalgrid.HexagonalGrid;
 import com.badlogic.hexagonalgrid.controller.Controller;
+import com.badlogic.hexagonalgrid.model.Board;
 
 public class GUI implements Screen {
 
@@ -25,6 +26,8 @@ public class GUI implements Screen {
 
     private Texture warlock;
     private Texture monster;
+    private Texture warlockTurn;
+    private Texture monsterTurn;
     private Texture background;
     private FitViewport viewport;
 
@@ -75,6 +78,8 @@ public class GUI implements Screen {
         bgBatch = new SpriteBatch();
         warlock = new Texture("warlock.png");
         monster = new Texture("Goblin.png");
+        warlockTurn = new Texture("warlock_turn.png");
+        monsterTurn = new Texture("goblin_turn.png");
         background = new Texture("bg.png");
 
         this.controller = new Controller(camera);
@@ -110,8 +115,19 @@ public class GUI implements Screen {
 
         game.batch.setProjectionMatrix(camera.combined);
         game.batch.begin();
-        game.batch.draw(warlock,10,20,100,75);
-        game.batch.draw(monster,500,20,100,80);
+
+        if(Board.getPlayer() == 1){
+            game.batch.draw(warlockTurn,8,20,105,90);
+        }else{
+            game.batch.draw(warlock,10,20,100,75);
+        }
+
+        if(Board.getPlayer() == 2){
+            game.batch.draw(monsterTurn,492,20,110,90);
+        }else{
+            game.batch.draw(monster,500,20,100,80);
+        }
+
         game.batch.end();
     }
 

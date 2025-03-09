@@ -7,6 +7,10 @@ public class Board {
     public static HashMap<HexCell, Player> HexBoard = new HashMap<>();
     private static int player;
 
+    public static int getPlayer(){
+        return player;
+    }
+
     //constructor for board
     public Board() {
         this.HexBoard = new HashMap<>();
