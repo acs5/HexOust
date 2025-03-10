@@ -5,16 +5,16 @@ import java.util.HashMap;
 public class Board {
     //hashmap to store the state of each cell with the cell coordinates as the key and the player type as the value
     public static HashMap<HexCell, Player> HexBoard = new HashMap<>();
-    private static int player;
+    private static Player player;
 
     public static int getPlayer(){
-        return player;
+        return player.val;
     }
 
     //constructor for board
     public Board() {
         this.HexBoard = new HashMap<>();
-
+        this.player = new Player(1);
     }
 
     //check if a cell is occupied, returns the player object of who controlls the cell if occupied otherwise returns null if empty
@@ -24,8 +24,8 @@ public class Board {
 
     // changes player
     public static void switchPlayer() {
-        player = (player == 1) ? 2 : 1;
-        System.out.println("This is now player " + player);
+        player.val = (player.val == 1) ? 2 : 1;
+        System.out.println("This is now player " + player.val);
     }
 
     //links a location in the hashmap to the player who made the move with the cell coordinates as the key
