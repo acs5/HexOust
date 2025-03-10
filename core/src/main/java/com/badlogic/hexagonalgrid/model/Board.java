@@ -55,10 +55,10 @@ public class Board {
                 return false;
             }
         }
-        if occupied(cell) {
-            return false;
-        } else {
+        if (occupied(cell).val == 0) {
             return true;
+        } else {
+            return false;
         }
     }
 }
