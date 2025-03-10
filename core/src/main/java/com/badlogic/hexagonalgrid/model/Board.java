@@ -5,7 +5,7 @@ import java.util.HashMap;
 
 public class Board {
     //hashmap to store the state of each cell with the cell coordinates as the key and the player type as the value
-    public static HashMap<HexCell, Player> HexBoard;
+    public static HashMap<HexCell, Integer> HexBoard;
     public static Player player;
     static public ArrayList<HexCell> directions = new ArrayList<HexCell>(){{add(new HexCell(1, 0, -1)); add(new HexCell(1, -1, 0)); add(new HexCell(0, -1, 1));;}};
 
@@ -23,7 +23,7 @@ public class Board {
     }
 
     //check if a cell is occupied, returns the player object of who controlls the cell if occupied otherwise returns null if empty
-    public Player occupied(HexCell cell) {
+    public int occupied(HexCell cell) {
         return HexBoard.get(cell);
     }
 
@@ -34,8 +34,8 @@ public class Board {
     }
 
     public void move(HexCell cell, Player p) {
-        this.HexBoard.put(cell, p);
-        System.out.println("player " + HexBoard.get(cell).val + " added at location");
+        this.HexBoard.put(cell, p.val);
+        System.out.println("player " + HexBoard.get(cell) + " added at location");
         switchPlayer();
     }
 
@@ -50,7 +50,7 @@ public class Board {
 
     public boolean legal(HexCell cell) {
         if (HexBoard.containsKey(cell)) {
-            System.out.println("Cell occupied by player " + HexBoard.get(cell).val);
+            System.out.println("Cell occupied by player " + HexBoard.get(cell));
             return false;
         }
 
@@ -59,11 +59,11 @@ public class Board {
             HexCell neighborSubtract = subtract(cell, direction);
 
             if (HexBoard.containsKey(neighborAdd)) {
-                System.out.println("Adjacent cell occupied by player " + HexBoard.get(neighborAdd).val);
+                System.out.println("Adjacent cell occupied by player " + HexBoard.get(neighborAdd));
                 return false;
             }
             if (HexBoard.containsKey(neighborSubtract)) {
-                System.out.println("Adjacent cell occupied by player " + HexBoard.get(neighborSubtract).val);
+                System.out.println("Adjacent cell occupied by player " + HexBoard.get(neighborSubtract));
                 return false;
             }
         }
