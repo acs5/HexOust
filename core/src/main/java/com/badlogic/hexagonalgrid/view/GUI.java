@@ -18,6 +18,10 @@ import com.badlogic.hexagonalgrid.controller.Controller;
 import com.badlogic.hexagonalgrid.model.Board;
 import com.badlogic.hexagonalgrid.model.HexCell;
 import com.badlogic.hexagonalgrid.FractionalHexCube;
+import com.badlogic.hexagonalgrid.model.Player;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class GUI implements Screen {
 
@@ -139,6 +143,17 @@ public class GUI implements Screen {
         game.batch.setProjectionMatrix(camera.combined);
         game.batch.begin();
 
+        for(Map.Entry<HexCell, Integer> entry : Board.HexBoard.entrySet()) {
+            HexCell cell = entry.getKey();
+            int playerVal = entry.getValue();
+            Point center = layout.hexToPixel(cell);
+
+            if(playerVal == 1){
+                game.batch.draw(warlock, (float) center.x , (float) center.y,warlock.getWidth() + 15,warlock.getHeight() + 15);
+            } else {
+                game.batch.draw(monster, (float) center.x , (float) center.y, monster.getWidth() + 19,monster.getHeight() + 19);
+            }
+        }
         if(Board.getPlayer() == 1){
             game.batch.draw(warlockTurn,8,20,105,90);
         }else{
@@ -153,6 +168,8 @@ public class GUI implements Screen {
 
         game.batch.end();
     }
+
+
 
     @Override
     public void resize(int width, int height) {

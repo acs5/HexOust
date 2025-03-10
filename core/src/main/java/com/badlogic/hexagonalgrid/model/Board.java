@@ -48,7 +48,7 @@ public class Board {
         return new HexCell(a.q - b.q, a.r - b.r, a.s - b.s);
     }
 
-    public boolean legal(HexCell cell) {
+    public boolean legal(HexCell cell, Player player) {
         if (HexBoard.containsKey(cell)) {
             System.out.println("Cell occupied by player " + HexBoard.get(cell));
             return false;
@@ -59,13 +59,22 @@ public class Board {
             HexCell neighborSubtract = subtract(cell, direction);
 
             if (HexBoard.containsKey(neighborAdd)) {
-                System.out.println("Adjacent cell occupied by player " + HexBoard.get(neighborAdd));
-                return false;
+                int neighborPlayerVal = HexBoard.get(neighborAdd);
+                if (neighborPlayerVal == player.val) {
+                    System.out.println("Adjacent cell " + neighborAdd + " occupied by your own piece.");
+                    return false;
+                }
             }
+
+            // Check neighborSubtract
             if (HexBoard.containsKey(neighborSubtract)) {
-                System.out.println("Adjacent cell occupied by player " + HexBoard.get(neighborSubtract));
-                return false;
+                int neighborPlayerVal = HexBoard.get(neighborSubtract);
+                if (neighborPlayerVal == player.val) {
+                    System.out.println("Adjacent cell " + neighborSubtract + " occupied by your own piece.");
+                    return false;
+                }
             }
+
         }
 
         System.out.println("Cell is free to occupy.");
