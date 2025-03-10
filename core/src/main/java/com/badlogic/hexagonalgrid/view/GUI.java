@@ -65,7 +65,7 @@ public class GUI implements Screen {
 
 
 
-        tiledMap = new TmxMapLoader().load("HexagonalGrid13x13.tmx");
+        tiledMap = new TmxMapLoader().load("HexagonalGrid.tmx");
 
         renderer = new HexagonalTiledMapRenderer(tiledMap);
 
