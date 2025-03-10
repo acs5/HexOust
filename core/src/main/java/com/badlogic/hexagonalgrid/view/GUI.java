@@ -45,22 +45,34 @@ public class GUI implements Screen {
         float display_y = Gdx.graphics.getHeight();
 
         bgCamera = new OrthographicCamera();
-        bgViewport = new FitViewport(1920, 1080, bgCamera);
+        bgViewport = new FitViewport(1366, 800, bgCamera);
         bgCamera.setToOrtho(false,display_x, display_y);
         bgCamera.update();
 
 
         camera = new OrthographicCamera();
-        viewport = new FitViewport(1000 , 1000, camera);
+        viewport = new FitViewport(1366,800, camera);
         camera.setToOrtho(false, display_x, display_y );
 
 
 
-        tiledMap = new TmxMapLoader().load("HexagonalGrid.tmx");
+        tiledMap = new TmxMapLoader().load("HexagonalGrid13x13.tmx");
 
         renderer = new HexagonalTiledMapRenderer(tiledMap);
 
-        TiledMapTileLayer layer = (TiledMapTileLayer) tiledMap.getLayers().get(0);
+        TiledMapTileLayer layer = (TiledMapTileLayer) tiledMap.getLayers().get("Tile Layer 1");
+        for (int x = 0; x < layer.getWidth(); x++) {
+            for (int y = 0; y < layer.getHeight(); y++) {
+                TiledMapTileLayer.Cell cell = layer.getCell(x, y);
+
+                if (cell == null || cell.getTile() == null) {
+                    System.out.println("Tile at (" + x + ", " + y + ") is EMPTY");
+                } else {
+                    int tileID = cell.getTile().getId();
+                    System.out.println("Tile at (" + x + ", " + y + ") has TileID: " + tileID);
+                }
+            }
+        }
         int mapWidthInTiles = layer.getWidth();
         int mapHeightInTiles = layer.getHeight();
 

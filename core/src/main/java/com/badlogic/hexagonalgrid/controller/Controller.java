@@ -10,31 +10,38 @@ public class Controller implements InputProcessor {
     private OrthographicCamera camera;
     private float hexWidth = 64;
     private float hexHeight = 55;
+    private float gridWidth;
+    private float gridHeight;
 
     public Controller( OrthographicCamera camera) {
+        gridWidth = hexWidth * 0.75f;
+        gridHeight = hexHeight;
         this.camera = camera;
     }
 
     @Override
     public boolean touchDown(int screenX, int screenY, int pointer, int button) {
-        // Convert screen coordinates to world coordinates
         Vector3 worldCoords = camera.unproject(new Vector3(screenX, screenY, 0));
+        float worldX = worldCoords.x;
+        float worldY = worldCoords.y;
 
-        // Calculate approximate column and row
-        float col = worldCoords.x / (hexWidth * 0.75f);
-        float row = worldCoords.y / hexHeight;
+        // 2) Calculate tileX by dividing by (0.75 * tileWidth)
+        float tileWidth = 64f;  // or read from TiledMapTileLayer
+        float tileHeight = 55f; // or read from TiledMapTileLayer
+        float horizSpacing = tileWidth * 0.75f; // 64 * 0.75 = 48
 
-        // Convert to integer tile indices
-        int tileX = (int) col;
-        int tileY = (int) row;
+        int tileX = (int)(worldX / horizSpacing);
 
-        // Adjust for staggered columns (flat-top hex grids stagger in Y direction)
-        if (tileX % 2 == 1) {
-            tileY = (int) ((worldCoords.y - (hexHeight / 2)) / hexHeight);
-        }
+        // 3) For "Odd" staggering: odd columns shift down by half a tile
+        // (Note: (tileX & 1) == 1 is a quick way of testing for odd columns)
+        boolean isOddCol = ((tileX & 1) == 1);
+        float yOffset = isOddCol ? (tileHeight / 2f) : 0f;
+
+        // 4) Compute tileY (accounting for the offset)
+        int tileY = (int)((worldY - yOffset) / tileHeight);
 
         System.out.println("Clicked hex tile at: (" + tileX + ", " + tileY + ")");
-
+//        if(Board.)
         Board.switchPlayer();
         return true;
     }

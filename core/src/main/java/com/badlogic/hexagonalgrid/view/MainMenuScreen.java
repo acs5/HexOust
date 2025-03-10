@@ -38,11 +38,11 @@ public class MainMenuScreen implements Screen {
 
 
 
-        float screenWidth = 1920;
-        float screenHeight = 1080;
+        float screenWidth = 1366;
+        float screenHeight = 800;
 
-        float buttonWidth = new_game.getWidth();
-        float buttonHeight = new_game.getHeight();
+        float buttonWidth = new_game.getWidth() - 50;
+        float buttonHeight = new_game.getHeight() - 50;
 
         float x = (screenWidth - buttonWidth) / 2;  // Center X
         float y = (screenHeight - buttonHeight) / 2 - 180; // Center Y
@@ -59,7 +59,7 @@ public class MainMenuScreen implements Screen {
                 game.setScreen(new GUI(game));
             }
         }else{
-            game.batch.draw(new_game, x, y);
+            game.batch.draw(new_game, x, y,buttonWidth,buttonHeight);
         }
 
         if(Gdx.input.getX() < x + buttonWidth && Gdx.input.getX() > x && screenHeight - Gdx.input.getY() < y2 + buttonHeight && screenHeight - Gdx.input.getY() > y2) {
@@ -68,7 +68,7 @@ public class MainMenuScreen implements Screen {
                 Gdx.app.exit();
             }
         }else{
-            game.batch.draw(exit_game, x, y2);
+            game.batch.draw(exit_game, x, y2,buttonWidth,buttonHeight);
         }
 
         game.batch.end();
