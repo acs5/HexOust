@@ -49,6 +49,11 @@ public class Controller implements InputProcessor {
             System.out.println("Fat Boy");
         }
 
+//        if(board.occupied(clickedCell) == null){
+//            board.move(clickedCell, Board.player);
+//        }else{
+//            System.out.println("wowza");
+//        }
 
         return true;
     }

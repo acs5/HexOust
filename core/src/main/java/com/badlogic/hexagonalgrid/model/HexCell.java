@@ -1,6 +1,7 @@
 package com.badlogic.hexagonalgrid.model;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class HexCell {
     public final int q;
@@ -16,6 +17,22 @@ public class HexCell {
 //        if (Math.abs(q) + Math.abs(r) + Math.abs(s) > 12) throw new IllegalArgumentException("|q| + |r| + |s| must not exceed 12");
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        HexCell hexCell = (HexCell) obj;
+        return q == hexCell.q && r == hexCell.r && s == hexCell.s;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(q, r, s);
+    }
+    @Override
+    public String toString() {
+        return "HexCell(" + q + "," + r + "," + s + ")";
+    }
     /*
     public int length() {
         return (int)((Math.abs(q) + Math.abs(r) + Math.abs(s)) / 2);

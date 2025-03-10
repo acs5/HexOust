@@ -35,7 +35,7 @@ public class Board {
 
     public void move(HexCell cell, Player p) {
         this.HexBoard.put(cell, p);
-        System.out.println("player " + this.HexBoard.get(cell).val + " added at location");
+        System.out.println("player " + HexBoard.get(cell).val + " added at location");
         switchPlayer();
     }
 
@@ -48,25 +48,30 @@ public class Board {
         return new HexCell(a.q - b.q, a.r - b.r, a.s - b.s);
     }
 
-    public Boolean legal (HexCell cell) {
-        for (int i = 0; i < this.directions.size(); i++) {
-            if (this.HexBoard.containsKey(add(cell, this.directions.get(i)))) {
-                System.out.println("occupied by " + this.HexBoard.get(add(cell, this.directions.get(i))).val);
-                return false;
-            }
-            if (this.HexBoard.containsKey(subtract(cell, this.directions.get(i)))) {
-                System.out.println("occupied by " + this.HexBoard.get(subtract(cell, this.directions.get(i))).val);
-                return false;
-            }
-        }
-        if (this.HexBoard.containsKey(cell)) {
-            System.out.println("occupied by " + this.HexBoard.get(cell).val);
+    public boolean legal(HexCell cell) {
+        if (HexBoard.containsKey(cell)) {
+            System.out.println("Cell occupied by player " + HexBoard.get(cell).val);
             return false;
-        } else {
-            System.out.println("not occupied");
-            return true;
         }
+
+        for (HexCell direction : directions) {
+            HexCell neighborAdd = add(cell, direction);
+            HexCell neighborSubtract = subtract(cell, direction);
+
+            if (HexBoard.containsKey(neighborAdd)) {
+                System.out.println("Adjacent cell occupied by player " + HexBoard.get(neighborAdd).val);
+                return false;
+            }
+            if (HexBoard.containsKey(neighborSubtract)) {
+                System.out.println("Adjacent cell occupied by player " + HexBoard.get(neighborSubtract).val);
+                return false;
+            }
+        }
+
+        System.out.println("Cell is free to occupy.");
+        return true;
     }
+
 
 
 
