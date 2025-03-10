@@ -3,7 +3,11 @@ package com.badlogic.hexagonalgrid.controller;
 import com.badlogic.gdx.InputProcessor;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.Vector3;
+import com.badlogic.hexagonalgrid.FractionalHexCube;
+import com.badlogic.hexagonalgrid.Layout;
+import com.badlogic.hexagonalgrid.Point;
 import com.badlogic.hexagonalgrid.model.Board;
+import com.badlogic.hexagonalgrid.model.HexCell;
 
 public class Controller implements InputProcessor {
 
@@ -13,36 +17,39 @@ public class Controller implements InputProcessor {
     private float gridWidth;
     private float gridHeight;
 
-    public Controller( OrthographicCamera camera) {
+    private Layout layout;
+    private Board board = new Board();
+
+
+    public Controller(OrthographicCamera camera, Layout layout) {
         gridWidth = hexWidth * 0.75f;
         gridHeight = hexHeight;
         this.camera = camera;
+        this.layout = layout;
     }
 
     @Override
     public boolean touchDown(int screenX, int screenY, int pointer, int button) {
+        // 1) Convert screen coords to world coords
         Vector3 worldCoords = camera.unproject(new Vector3(screenX, screenY, 0));
-        float worldX = worldCoords.x;
-        float worldY = worldCoords.y;
 
-        // 2) Calculate tileX by dividing by (0.75 * tileWidth)
-        float tileWidth = 64f;  // or read from TiledMapTileLayer
-        float tileHeight = 55f; // or read from TiledMapTileLayer
-        float horizSpacing = tileWidth * 0.75f; // 64 * 0.75 = 48
+        // 2) Pass to RedBlob
+        Point p = new Point(worldCoords.x, worldCoords.y);
+        FractionalHexCube frac = layout.pixelToHex(p);
+        HexCell c = frac.hexRound();
 
-        int tileX = (int)(worldX / horizSpacing);
+        // 3) We have (q, r, s). Make a HexCell out of it or do something:
+        HexCell clickedCell = new HexCell(c.q, c.r, c.s);
+        System.out.println("Clicked: " + clickedCell.q + ", " + clickedCell.r + ", " + clickedCell.s);
 
-        // 3) For "Odd" staggering: odd columns shift down by half a tile
-        // (Note: (tileX & 1) == 1 is a quick way of testing for odd columns)
-        boolean isOddCol = ((tileX & 1) == 1);
-        float yOffset = isOddCol ? (tileHeight / 2f) : 0f;
+        // 4) If you have a "Board" method that checks legality, or places a piece, etc.:
+        if(board.legal(clickedCell)) {
+            board.move(clickedCell, Board.player);
+        }else{
+            System.out.println("Fat Boy");
+        }
 
-        // 4) Compute tileY (accounting for the offset)
-        int tileY = (int)((worldY - yOffset) / tileHeight);
 
-        System.out.println("Clicked hex tile at: (" + tileX + ", " + tileY + ")");
-//        if(Board.)
-        Board.switchPlayer();
         return true;
     }
 

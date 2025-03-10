@@ -7,7 +7,9 @@ public class Board {
     //hashmap to store the state of each cell with the cell coordinates as the key and the player type as the value
     public static HashMap<HexCell, Player> HexBoard;
     public static Player player;
-    public static ArrayList<HexCell> directions;
+    static public ArrayList<HexCell> directions = new ArrayList<HexCell>(){{add(new HexCell(1, 0, -1)); add(new HexCell(1, -1, 0)); add(new HexCell(0, -1, 1));;}};
+
+
 
     public static int getPlayer(){
         return player.val;
@@ -17,7 +19,7 @@ public class Board {
     public Board() {
         this.HexBoard = new HashMap<>();
         this.player = new Player(1);
-        this.directions = new ArrayList<HexCell>(){{add(new HexCell(1, 0, -1)); add(new HexCell(1, -1, 0)); add(new HexCell(0, -1, 1));;}};
+
     }
 
     //check if a cell is occupied, returns the player object of who controlls the cell if occupied otherwise returns null if empty
@@ -31,9 +33,9 @@ public class Board {
         System.out.println("This is now player " + player.val);
     }
 
-    //links a location in the hashmap to the player who made the move with the cell coordinates as the key
     public void move(HexCell cell, Player p) {
-        HexBoard.put(cell, p);
+        this.HexBoard.put(cell, p);
+        System.out.println("player " + this.HexBoard.get(cell).val + " added at location");
         switchPlayer();
     }
 
@@ -41,26 +43,33 @@ public class Board {
         return new HexCell(a.q + b.q, a.r + b.r, a.s + b.s);
     }
 
-     public HexCell subtract(HexCell a, HexCell b)
+    public HexCell subtract(HexCell a, HexCell b)
     {
         return new HexCell(a.q - b.q, a.r - b.r, a.s - b.s);
     }
 
     public Boolean legal (HexCell cell) {
         for (int i = 0; i < this.directions.size(); i++) {
-            if (occupied(add(cell, this.directions.get(i))).val != 0) {
+            if (this.HexBoard.containsKey(add(cell, this.directions.get(i)))) {
+                System.out.println("occupied by " + this.HexBoard.get(add(cell, this.directions.get(i))).val);
                 return false;
             }
-            if (occupied(subtract(cell, this.directions.get(i))).val != 0) {
+            if (this.HexBoard.containsKey(subtract(cell, this.directions.get(i)))) {
+                System.out.println("occupied by " + this.HexBoard.get(subtract(cell, this.directions.get(i))).val);
                 return false;
             }
         }
-        if (occupied(cell).val == 0) {
-            return true;
-        } else {
+        if (this.HexBoard.containsKey(cell)) {
+            System.out.println("occupied by " + this.HexBoard.get(cell).val);
             return false;
+        } else {
+            System.out.println("not occupied");
+            return true;
         }
     }
+
+
+
 }
 
 //old logic for board using arraylists, swapped to hashmaps to reduce runtime

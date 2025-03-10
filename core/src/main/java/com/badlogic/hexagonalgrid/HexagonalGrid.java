@@ -5,8 +5,8 @@ import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.renderers.HexagonalTiledMapRenderer;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.hexagonalgrid.view.GUI;
 import com.badlogic.hexagonalgrid.view.MainMenuScreen;
+
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class HexagonalGrid extends Game {

@@ -1,4 +1,7 @@
 package com.badlogic.hexagonalgrid.model;
+
+import java.util.ArrayList;
+
 public class HexCell {
     public final int q;
     public final int r;
@@ -10,7 +13,7 @@ public class HexCell {
         this.r = r;
         this.s = s;
         if (q + r + s != 0) throw new IllegalArgumentException("q + r + s must be 0");
-        if (Math.abs(q) + Math.abs(r) + Math.abs(s) > 12) throw new IllegalArgumentException("|q| + |r| + |s| must not exceed 12");
+//        if (Math.abs(q) + Math.abs(r) + Math.abs(s) > 12) throw new IllegalArgumentException("|q| + |r| + |s| must not exceed 12");
     }
 
     /*

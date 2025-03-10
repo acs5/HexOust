@@ -12,13 +12,18 @@ import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.HexagonalTiledMapRenderer;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.hexagonalgrid.HexagonalGrid;
+import com.badlogic.hexagonalgrid.Layout;
+import com.badlogic.hexagonalgrid.Point;
 import com.badlogic.hexagonalgrid.controller.Controller;
 import com.badlogic.hexagonalgrid.model.Board;
+import com.badlogic.hexagonalgrid.model.HexCell;
+import com.badlogic.hexagonalgrid.FractionalHexCube;
 
 public class GUI implements Screen {
 
     private HexagonalGrid game;
     private Controller controller;
+    private Layout layout;
 
     private TiledMap tiledMap;
     private HexagonalTiledMapRenderer renderer;
@@ -79,6 +84,12 @@ public class GUI implements Screen {
         float tileWidth = layer.getTileWidth();   // from Tiled
         float tileHeight = layer.getTileHeight(); // from Tiled
 
+        layout = new Layout(
+            Layout.flat,
+            new Point(tileWidth * 0.5, tileHeight * 0.5), // (32, 27.5)
+            new Point(0, 0)                              // or set an offset if needed
+        );
+
 
         mapPixelWidth = mapWidthInTiles * tileWidth * 0.75f + (tileWidth * 0.25f);
         mapPixelHeight = mapHeightInTiles * tileHeight;
@@ -94,7 +105,7 @@ public class GUI implements Screen {
         monsterTurn = new Texture("goblin_turn.png");
         background = new Texture("bg.png");
 
-        this.controller = new Controller(camera);
+        this.controller = new Controller(camera, layout);
 
         Gdx.input.setInputProcessor(controller);
     }
