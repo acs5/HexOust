@@ -55,7 +55,11 @@ public class Board {
                 return false;
             }
         }
-        return true;
+        if occupied(cell) {
+            return false;
+        } else {
+            return true;
+        }
     }
 }
 
