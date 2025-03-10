@@ -1,11 +1,13 @@
 package com.badlogic.hexagonalgrid.model;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 
 public class Board {
     //hashmap to store the state of each cell with the cell coordinates as the key and the player type as the value
-    public static HashMap<HexCell, Player> HexBoard = new HashMap<>();
-    private static Player player;
+    public static HashMap<HexCell, Player> HexBoard;
+    public static Player player;
+    public static ArrayList<HexCell> directions;
 
     public static int getPlayer(){
         return player.val;
@@ -15,6 +17,7 @@ public class Board {
     public Board() {
         this.HexBoard = new HashMap<>();
         this.player = new Player(1);
+        this.directions = new ArrayList<HexCell>(){{add(new HexCell(1, 0, -1)); add(new HexCell(1, -1, 0)); add(new HexCell(0, -1, 1));;}};
     }
 
     //check if a cell is occupied, returns the player object of who controlls the cell if occupied otherwise returns null if empty
@@ -32,6 +35,27 @@ public class Board {
     public void move(HexCell cell, Player p) {
         HexBoard.put(cell, p);
         switchPlayer();
+    }
+
+    public HexCell add(HexCell a, HexCell b) {
+        return new HexCell(a.q + b.q, a.r + b.r, a.s + b.s);
+    }
+
+     public HexCell subtract(HexCell a, HexCell b)
+    {
+        return new HexCell(a.q - b.q, a.r - b.r, a.s - b.s);
+    }
+
+    public Boolean legal (HexCell cell) {
+        for (int i = 0; i < this.directions.size(); i++) {
+            if (occupied(add(cell, this.directions.get(i))).val != 0) {
+                return false;
+            }
+            if (occupied(subtract(cell, this.directions.get(i))).val != 0) {
+                return false;
+            }
+        }
+        return true;
     }
 }
 

@@ -14,21 +14,9 @@ public class HexCell {
     }
 
     /*
-    public HexCell add(HexCell b) {
-        return new HexCell(q + b.q, r + b.r, s + b.s, p);
-    }
-
-     public Hex subtract(Hex b)
-    {
-        return new Hex(q - b.q, r - b.r, s - b.s);
-    }
-
-
     public int length() {
         return (int)((Math.abs(q) + Math.abs(r) + Math.abs(s)) / 2);
     }
-
-    static public ArrayList<HexCell> directions = new ArrayList<HexCell>(){{add(new HexCell(1, 0, -1, 0)); add(new HexCell(1, -1, 0, 0)); add(new HexCell(0, -1, 1, 0)); add(new HexCell(-1, 0, 1, 0)); add(new HexCell(-1, 1, 0, 0)); add(new HexCell(0, 1, -1, 0));}};
     */
 }
 
