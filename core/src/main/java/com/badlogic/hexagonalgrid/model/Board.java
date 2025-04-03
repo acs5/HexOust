@@ -119,6 +119,7 @@ public class Board {
         HashSet<HexCell> ToSearchCells = new HashSet<>();
         Piece startingPiece = new Piece(opPlayer, newChainLength);
         HexBoard.put(start, startingPiece);
+        boolean gameOver = true;
         int oppPlayer;
         if (opPlayer == 1) {
             oppPlayer = 2;
@@ -150,6 +151,18 @@ public class Board {
             SearchedCells.add(opCell);
             ToSearchCells.remove(opCell);
             HexBoard.replace(opCell, replacement);
+        }
+        if (newChainLength > 1) {
+            for (Piece piece : HexBoard.values()) {
+                if (piece.val == oppPlayer) {
+                    System.out.println("Found a piece with value " + oppPlayer + "game is not over.");
+                    gameOver = false;
+                    break; 
+                }
+            }
+            if (gameOver) {
+                System.out.println("Game is over, player " + opPlayer + " has won!");
+            }
         }
         switchPlayer();
     }
@@ -220,7 +233,7 @@ public class Board {
             System.out.println("Cell is free to occupy.");
             return newChainLength;
         } else {
-            if (highestOppChain(cell, player.val) < newChainLength) {
+            if (highestOppChain(cell, player.val) < newChainLength && highestOppChain(cell, player.val) != 0) {
                 System.out.println("Cell is free to occupy, capturing move");
                 return newChainLength;
             } else {
