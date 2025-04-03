@@ -1,5 +1,7 @@
 package com.badlogic.hexagonalgrid.view;
 
+import java.util.Map;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
@@ -17,11 +19,7 @@ import com.badlogic.hexagonalgrid.Point;
 import com.badlogic.hexagonalgrid.controller.Controller;
 import com.badlogic.hexagonalgrid.model.Board;
 import com.badlogic.hexagonalgrid.model.HexCell;
-import com.badlogic.hexagonalgrid.FractionalHexCube;
-import com.badlogic.hexagonalgrid.model.Player;
-
-import java.util.HashMap;
-import java.util.Map;
+import com.badlogic.hexagonalgrid.model.Piece;
 
 public class GUI implements Screen {
 
@@ -143,24 +141,23 @@ public class GUI implements Screen {
         game.batch.setProjectionMatrix(camera.combined);
         game.batch.begin();
 
-        for(Map.Entry<HexCell, Integer> entry : Board.HexBoard.entrySet()) {
+        for(Map.Entry<HexCell, Piece> entry : Board.HexBoard.entrySet()) {
             HexCell cell = entry.getKey();
-            int playerVal = entry.getValue();
+            int playerVal = Board.HexBoard.get(cell).val;
             Point center = layout.hexToPixel(cell);
-
             if(playerVal == 1){
                 game.batch.draw(warlock, (float) center.x , (float) center.y,warlock.getWidth() + 15,warlock.getHeight() + 15);
             } else {
                 game.batch.draw(monster, (float) center.x , (float) center.y, monster.getWidth() + 19,monster.getHeight() + 19);
             }
         }
-        if(Board.getPlayer() == 1){
+        if(Board.player.val == 1){
             game.batch.draw(warlockTurn,8,20,105,90);
         }else{
             game.batch.draw(warlock,10,20,100,75);
         }
 
-        if(Board.getPlayer() == 2){
+        if(Board.player.val == 2){
             game.batch.draw(monsterTurn,492,20,110,90);
         }else{
             game.batch.draw(monster,500,20,100,80);

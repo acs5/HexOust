@@ -37,8 +37,8 @@ public class Controller implements InputProcessor {
         System.out.println("Clicked: " + clickedCell.q + ", " + clickedCell.r + ", " + clickedCell.s);
 
 
-        if(board.legal(clickedCell,Board.player)) {
-            board.move(clickedCell, Board.player);
+       if(board.legal(clickedCell,Board.player)) {
+            board.move(clickedCell, 0);
         }else{
             System.out.println("Cant place here");
         }

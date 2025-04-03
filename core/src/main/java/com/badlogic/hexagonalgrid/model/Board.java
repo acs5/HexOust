@@ -2,29 +2,55 @@ package com.badlogic.hexagonalgrid.model;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 
 public class Board {
     //hashmap to store the state of each cell with the cell coordinates as the key and the player type as the value
-    public static HashMap<HexCell, Integer> HexBoard;
+    public static HashMap<HexCell, Piece> HexBoard;
     public static Player player;
+    public static Piece piece;
     static public ArrayList<HexCell> directions = new ArrayList<HexCell>(){{add(new HexCell(1, 0, -1)); add(new HexCell(1, -1, 0)); add(new HexCell(0, -1, 1));;}};
 
 
 
-    public static int getPlayer(){
-        return player.val;
+    public static int getPlayer(HexCell hex){
+        return HexBoard.get(hex).val;
     }
 
     //constructor for board
     public Board() {
         this.HexBoard = new HashMap<>();
         this.player = new Player(1);
+    }
 
+    public int walkChain(HexCell start) {
+        HashSet<HexCell> SearchedCells = new HashSet<>();
+        HashSet<HexCell> ToSearchCells = new HashSet<>();
+        int count = 0;
+        int oppPlayer = HexBoard.get(start).val;
+        ToSearchCells.add(start);
+        while (!ToSearchCells.isEmpty()) {
+            HexCell oppCell = ToSearchCells.iterator().next();
+            for (HexCell direction : directions) {
+                HexCell neighborAdd = add(oppCell, direction);
+                HexCell neighborSubtract = subtract(oppCell, direction);
+                if (!ToSearchCells.contains(neighborAdd) && !SearchedCells.contains(neighborAdd) && HexBoard.get(neighborAdd)!= null && HexBoard.get(neighborAdd).val == oppPlayer) {
+                    ToSearchCells.add(neighborAdd);
+                }
+                if (!ToSearchCells.contains(neighborSubtract) && !SearchedCells.contains(neighborSubtract) && HexBoard.get(neighborSubtract)!= null && HexBoard.get(neighborSubtract).val == oppPlayer) {
+                    ToSearchCells.add(neighborSubtract);
+                }
+            }
+            SearchedCells.add(oppCell);
+            ToSearchCells.remove(oppCell);
+            count++;
+        }
+        return count;
     }
 
     //check if a cell is occupied, returns the player object of who controlls the cell if occupied otherwise returns null if empty
     public int occupied(HexCell cell) {
-        return HexBoard.get(cell);
+        return HexBoard.get(cell).val;
     }
 
     // changes player
@@ -33,9 +59,11 @@ public class Board {
         System.out.println("This is now player " + player.val);
     }
 
-    public void move(HexCell cell, Player p) {
-        this.HexBoard.put(cell, p.val);
-        System.out.println("player " + HexBoard.get(cell) + " added at location");
+    public void move(HexCell cell, int chain) {
+        Piece p = new Piece (player.val, chain); 
+        this.HexBoard.put(cell, p);
+        System.out.println("player " + HexBoard.get(cell).val + " added at location");
+        System.out.println("player " + HexBoard.get(cell).val + " contains a chain of " + walkChain(cell));
         switchPlayer();
     }
 
@@ -59,7 +87,7 @@ public class Board {
             HexCell neighborSubtract = subtract(cell, direction);
 
             if (HexBoard.containsKey(neighborAdd)) {
-                int neighborPlayerVal = HexBoard.get(neighborAdd);
+                int neighborPlayerVal = HexBoard.get(neighborAdd).val;
                 if (neighborPlayerVal == player.val) {
                     System.out.println("Adjacent cell " + neighborAdd + " occupied by your own piece.");
                     return false;
@@ -68,7 +96,7 @@ public class Board {
 
             // Check neighborSubtract
             if (HexBoard.containsKey(neighborSubtract)) {
-                int neighborPlayerVal = HexBoard.get(neighborSubtract);
+                int neighborPlayerVal = HexBoard.get(neighborSubtract).val;
                 if (neighborPlayerVal == player.val) {
                     System.out.println("Adjacent cell " + neighborSubtract + " occupied by your own piece.");
                     return false;
