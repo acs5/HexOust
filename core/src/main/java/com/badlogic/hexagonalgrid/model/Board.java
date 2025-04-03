@@ -120,6 +120,7 @@ public class Board {
         Piece startingPiece = new Piece(opPlayer, newChainLength);
         HexBoard.put(start, startingPiece);
         boolean gameOver = true;
+        boolean capturingMove = false;
         int oppPlayer;
         if (opPlayer == 1) {
             oppPlayer = 2;
@@ -141,10 +142,12 @@ public class Board {
                 }
                 if (HexBoard.get(neighborAdd)!= null && HexBoard.get(neighborAdd).val == oppPlayer && HexBoard.get(neighborAdd).chain < newChainLength) {
                     System.out.println("Removing player " + oppPlayer + " chain");
+                    capturingMove = true;
                     walkRemove(neighborAdd, oppPlayer);
                 }
                 if (HexBoard.get(neighborSubtract)!= null && HexBoard.get(neighborSubtract).val == oppPlayer && HexBoard.get(neighborSubtract).chain < newChainLength) {
                     System.out.println("Removing player " + oppPlayer + " chain");
+                    capturingMove = true;
                     walkRemove(neighborSubtract, oppPlayer);
                 }
             }
@@ -164,7 +167,9 @@ public class Board {
                 System.out.println("Game is over, player " + opPlayer + " has won!");
             }
         }
-        switchPlayer();
+        if (!capturingMove) {
+            switchPlayer();
+        }
     }
 
     //check if a cell is occupied, returns the player object of who controlls the cell if occupied otherwise returns null if empty
