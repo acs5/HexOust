@@ -38,7 +38,7 @@ public class Controller implements InputProcessor {
 
         int newChainVal = board.legal(clickedCell, Board.player);
 
-       if(newChainVal > 0) {
+        if(newChainVal > 0) {
             board.moveAndCapture(clickedCell, Board.player.val, newChainVal);
         }else{
             System.out.println("Cant place here");

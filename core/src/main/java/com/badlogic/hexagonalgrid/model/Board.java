@@ -13,8 +13,6 @@ public class Board {
     public static Piece piece;
     static public ArrayList<HexCell> directions = new ArrayList<HexCell>(){{add(new HexCell(1, 0, -1)); add(new HexCell(1, -1, 0)); add(new HexCell(0, -1, 1));;}};
 
-
-
     public static int getPlayer(HexCell hex){
         return HexBoard.get(hex).val;
     }
@@ -155,7 +153,7 @@ public class Board {
             ToSearchCells.remove(opCell);
             HexBoard.replace(opCell, replacement);
         }
-        if (newChainLength > 1) {
+        if (capturingMove) {
             for (Piece piece : HexBoard.values()) {
                 if (piece.val == oppPlayer) {
                     System.out.println("Found a piece with value " + oppPlayer + "game is not over.");
