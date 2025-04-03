@@ -36,9 +36,10 @@ public class Controller implements InputProcessor {
         HexCell clickedCell = new HexCell(c.q, c.r, c.s);
         System.out.println("Clicked: " + clickedCell.q + ", " + clickedCell.r + ", " + clickedCell.s);
 
+        int newChainVal = board.legal(clickedCell, Board.player);
 
-       if(board.legal(clickedCell,Board.player)) {
-            board.move(clickedCell, 0);
+       if(newChainVal > 0) {
+            board.moveAndCapture(clickedCell, Board.player.val, newChainVal);
         }else{
             System.out.println("Cant place here");
         }

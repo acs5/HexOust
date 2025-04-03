@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 
+import groovy.console.ui.SystemOutputInterceptor;
+
 public class Board {
     //hashmap to store the state of each cell with the cell coordinates as the key and the player type as the value
     public static HashMap<HexCell, Piece> HexBoard;
@@ -23,29 +25,133 @@ public class Board {
         this.player = new Player(1);
     }
 
-    public int walkChain(HexCell start) {
+    public int chainLength(HexCell start, int opPlayer) {
         HashSet<HexCell> SearchedCells = new HashSet<>();
         HashSet<HexCell> ToSearchCells = new HashSet<>();
         int count = 0;
-        int oppPlayer = HexBoard.get(start).val;
         ToSearchCells.add(start);
         while (!ToSearchCells.isEmpty()) {
-            HexCell oppCell = ToSearchCells.iterator().next();
+            HexCell opCell = ToSearchCells.iterator().next();
             for (HexCell direction : directions) {
-                HexCell neighborAdd = add(oppCell, direction);
-                HexCell neighborSubtract = subtract(oppCell, direction);
-                if (!ToSearchCells.contains(neighborAdd) && !SearchedCells.contains(neighborAdd) && HexBoard.get(neighborAdd)!= null && HexBoard.get(neighborAdd).val == oppPlayer) {
+                HexCell neighborAdd = add(opCell, direction);
+                HexCell neighborSubtract = subtract(opCell, direction);
+                if (!ToSearchCells.contains(neighborAdd) && !SearchedCells.contains(neighborAdd) && HexBoard.get(neighborAdd)!= null && HexBoard.get(neighborAdd).val == opPlayer) {
                     ToSearchCells.add(neighborAdd);
                 }
-                if (!ToSearchCells.contains(neighborSubtract) && !SearchedCells.contains(neighborSubtract) && HexBoard.get(neighborSubtract)!= null && HexBoard.get(neighborSubtract).val == oppPlayer) {
+                if (!ToSearchCells.contains(neighborSubtract) && !SearchedCells.contains(neighborSubtract) && HexBoard.get(neighborSubtract)!= null && HexBoard.get(neighborSubtract).val == opPlayer) {
                     ToSearchCells.add(neighborSubtract);
                 }
             }
-            SearchedCells.add(oppCell);
-            ToSearchCells.remove(oppCell);
+            SearchedCells.add(opCell);
+            ToSearchCells.remove(opCell);
             count++;
         }
         return count;
+    }
+
+    public int highestOppChain(HexCell start, int opPlayer) {
+        HashSet<HexCell> SearchedCells = new HashSet<>();
+        HashSet<HexCell> ToSearchCells = new HashSet<>();
+        int count = 0;
+        int temp = 0;
+        int oppPlayer;
+        if (opPlayer == 1) {
+            oppPlayer = 2;
+        } else {
+            oppPlayer = 1;
+        }
+        ToSearchCells.add(start);
+        while (!ToSearchCells.isEmpty()) {
+            HexCell opCell = ToSearchCells.iterator().next();
+            for (HexCell direction : directions) {
+                HexCell neighborAdd = add(opCell, direction);
+                HexCell neighborSubtract = subtract(opCell, direction);
+                if (!ToSearchCells.contains(neighborAdd) && !SearchedCells.contains(neighborAdd) && HexBoard.get(neighborAdd)!= null && HexBoard.get(neighborAdd).val == opPlayer) {
+                    ToSearchCells.add(neighborAdd);
+                }
+                if (!ToSearchCells.contains(neighborSubtract) && !SearchedCells.contains(neighborSubtract) && HexBoard.get(neighborSubtract)!= null && HexBoard.get(neighborSubtract).val == opPlayer) {
+                    ToSearchCells.add(neighborSubtract);
+                }
+                if (HexBoard.get(neighborAdd)!= null && HexBoard.get(neighborAdd).val == oppPlayer) {
+                    temp = HexBoard.get(neighborAdd).chain;
+                    if (temp > count) {
+                        count = temp;
+                    }
+                }
+                if (HexBoard.get(neighborSubtract)!= null && HexBoard.get(neighborSubtract).val == oppPlayer) {
+                    temp = HexBoard.get(neighborSubtract).chain;
+                    if (temp > count) {
+                        count = temp;
+                    }
+                }
+            }
+            SearchedCells.add(opCell);
+            ToSearchCells.remove(opCell);
+        }
+        return count;
+    }
+
+    public void walkRemove (HexCell start, int opPlayer) {
+        HashSet<HexCell> SearchedCells = new HashSet<>();
+        HashSet<HexCell> ToSearchCells = new HashSet<>();
+        ToSearchCells.add(start);
+        System.out.println("Player " + opPlayer + " chain of length " + HexBoard.get(start).chain + " removed");
+        while (!ToSearchCells.isEmpty()) {
+            HexCell opCell = ToSearchCells.iterator().next();
+            for (HexCell direction : directions) {
+                HexCell neighborAdd = add(opCell, direction);
+                HexCell neighborSubtract = subtract(opCell, direction);
+                if (!ToSearchCells.contains(neighborAdd) && !SearchedCells.contains(neighborAdd) && HexBoard.get(neighborAdd)!= null && HexBoard.get(neighborAdd).val == opPlayer) {
+                    ToSearchCells.add(neighborAdd);
+                }
+                if (!ToSearchCells.contains(neighborSubtract) && !SearchedCells.contains(neighborSubtract) && HexBoard.get(neighborSubtract)!= null && HexBoard.get(neighborSubtract).val == opPlayer) {
+                    ToSearchCells.add(neighborSubtract);
+                }
+            }
+            SearchedCells.add(opCell);
+            ToSearchCells.remove(opCell);
+            HexBoard.remove(opCell);
+        }        
+    }
+
+    public void moveAndCapture (HexCell start, int opPlayer, int newChainLength) { 
+        HashSet<HexCell> SearchedCells = new HashSet<>();
+        HashSet<HexCell> ToSearchCells = new HashSet<>();
+        Piece startingPiece = new Piece(opPlayer, newChainLength);
+        HexBoard.put(start, startingPiece);
+        int oppPlayer;
+        if (opPlayer == 1) {
+            oppPlayer = 2;
+        } else {
+            oppPlayer = 1;
+        }
+        ToSearchCells.add(start);
+        while (!ToSearchCells.isEmpty()) {
+            HexCell opCell = ToSearchCells.iterator().next();
+            Piece replacement = new Piece (opPlayer, newChainLength);
+            for (HexCell direction : directions) {
+                HexCell neighborAdd = add(opCell, direction);
+                HexCell neighborSubtract = subtract(opCell, direction);
+                if (!ToSearchCells.contains(neighborAdd) && !SearchedCells.contains(neighborAdd) && HexBoard.get(neighborAdd)!= null && HexBoard.get(neighborAdd).val == opPlayer) {
+                    ToSearchCells.add(neighborAdd);
+                }
+                if (!ToSearchCells.contains(neighborSubtract) && !SearchedCells.contains(neighborSubtract) && HexBoard.get(neighborSubtract)!= null && HexBoard.get(neighborSubtract).val == opPlayer) {
+                    ToSearchCells.add(neighborSubtract);
+                }
+                if (HexBoard.get(neighborAdd)!= null && HexBoard.get(neighborAdd).val == oppPlayer && HexBoard.get(neighborAdd).chain < newChainLength) {
+                    System.out.println("Removing player " + oppPlayer + " chain");
+                    walkRemove(neighborAdd, oppPlayer);
+                }
+                if (HexBoard.get(neighborSubtract)!= null && HexBoard.get(neighborSubtract).val == oppPlayer && HexBoard.get(neighborSubtract).chain < newChainLength) {
+                    System.out.println("Removing player " + oppPlayer + " chain");
+                    walkRemove(neighborSubtract, oppPlayer);
+                }
+            }
+            SearchedCells.add(opCell);
+            ToSearchCells.remove(opCell);
+            HexBoard.replace(opCell, replacement);
+        }
+        switchPlayer();
     }
 
     //check if a cell is occupied, returns the player object of who controlls the cell if occupied otherwise returns null if empty
@@ -59,13 +165,15 @@ public class Board {
         System.out.println("This is now player " + player.val);
     }
 
+    /* 
     public void move(HexCell cell, int chain) {
         Piece p = new Piece (player.val, chain); 
         this.HexBoard.put(cell, p);
         System.out.println("player " + HexBoard.get(cell).val + " added at location");
-        System.out.println("player " + HexBoard.get(cell).val + " contains a chain of " + walkChain(cell));
+        System.out.println("player " + HexBoard.get(cell).val + " contains a chain of " + chainLength(cell, HexBoard.get(cell).val));
         switchPlayer();
     }
+    */
 
     public HexCell add(HexCell a, HexCell b) {
         return new HexCell(a.q + b.q, a.r + b.r, a.s + b.s);
@@ -76,20 +184,23 @@ public class Board {
         return new HexCell(a.q - b.q, a.r - b.r, a.s - b.s);
     }
 
-    public boolean legal(HexCell cell, Player player) {
+    public int legal(HexCell cell, Player player) {
+
+        int newChainLength;
+
         if (HexBoard.containsKey(cell)) {
             System.out.println("Cell occupied by player " + HexBoard.get(cell));
-            return false;
+            return 0;
         }
 
-        for (HexCell direction : directions) {
+        /*for (HexCell direction : directions) {
             HexCell neighborAdd = add(cell, direction);
             HexCell neighborSubtract = subtract(cell, direction);
-
+            
             if (HexBoard.containsKey(neighborAdd)) {
                 int neighborPlayerVal = HexBoard.get(neighborAdd).val;
                 if (neighborPlayerVal == player.val) {
-                    System.out.println("Adjacent cell " + neighborAdd + " occupied by your own piece.");
+                    System.out.println("Adjacent cell " + neighborAdd + " occupied by your own piece, it has a chain length of " + HexBoard.get(neighborAdd).chain);
                     return false;
                 }
             }
@@ -98,15 +209,24 @@ public class Board {
             if (HexBoard.containsKey(neighborSubtract)) {
                 int neighborPlayerVal = HexBoard.get(neighborSubtract).val;
                 if (neighborPlayerVal == player.val) {
-                    System.out.println("Adjacent cell " + neighborSubtract + " occupied by your own piece.");
+                    System.out.println("Adjacent cell " + neighborAdd + " occupied by your own piece, it has a chain length of " + HexBoard.get(neighborSubtract).chain);
                     return false;
                 }
             }
-
+            
+        }*/
+        newChainLength = chainLength(cell, player.val);
+        if (newChainLength == 1) {
+            System.out.println("Cell is free to occupy.");
+            return newChainLength;
+        } else {
+            if (highestOppChain(cell, player.val) < newChainLength) {
+                System.out.println("Cell is free to occupy, capturing move");
+                return newChainLength;
+            } else {
+                return 0;
+            }
         }
-
-        System.out.println("Cell is free to occupy.");
-        return true;
     }
 
 
