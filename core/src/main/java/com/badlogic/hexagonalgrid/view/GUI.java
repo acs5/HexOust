@@ -95,8 +95,8 @@ public class GUI implements Screen {
 
         layout = new Layout(
             Layout.flat,
-            new Point(tileWidth * 0.5, tileHeight * 0.5), // (32, 27.5)
-            new Point(0, 0)                              // or set an offset if needed
+            new Point(30.5, 32), // (32, 27.5)
+            new Point(305,385)                      // or set an offset if needed
         );
 
 
@@ -149,14 +149,16 @@ public class GUI implements Screen {
         game.batch.setProjectionMatrix(camera.combined);
         game.batch.begin();
 
+
+
         for(Map.Entry<HexCell, Piece> entry : Board.HexBoard.entrySet()) {
             HexCell cell = entry.getKey();
             int playerVal = Board.HexBoard.get(cell).val;
             Point center = layout.hexToPixel(cell);
             if(playerVal == 1){
-                game.batch.draw(warlock, (float) center.x , (float) center.y,warlock.getWidth() + 15,warlock.getHeight() + 15);
+                game.batch.draw(warlock, (float) center.x - ((float) (warlock.getWidth() + 15) / 2)  , (float) center.y - ((float) (warlock.getHeight() + 15) / 2), warlock.getWidth() + 15,warlock.getHeight() + 15);
             } else {
-                game.batch.draw(monster, (float) center.x , (float) center.y, monster.getWidth() + 19,monster.getHeight() + 19);
+                game.batch.draw(monster, (float) center.x - ((float) (monster.getWidth() + 19) / 2) , (float) center.y - ((float) (monster.getHeight() + 19) / 2), monster.getWidth() + 19,monster.getHeight() + 19);
             }
         }
         if(Board.player.val == 1){
@@ -195,16 +197,16 @@ public class GUI implements Screen {
             game.batch.setColor(1f, 1f, 1f, 0.5f); // RGB stays the same, alpha is 0.5
 
             if (Board.player.val == 1) {
-                game.batch.draw(warlock, (float) center.x, (float) center.y, warlock.getWidth() + 15, warlock.getHeight() + 15);
+                game.batch.draw(warlock, (float) center.x - ((float) (warlock.getWidth() + 15) / 2)  , (float) center.y - ((float) (warlock.getHeight() + 15) / 2), warlock.getWidth() + 15,warlock.getHeight() + 15);
             }
             if (Board.player.val == 2) {
-                game.batch.draw(monster, (float) center.x, (float) center.y, monster.getWidth() + 19, monster.getHeight() + 19);
+                game.batch.draw(monster, (float) center.x - ((float) (monster.getWidth() + 19) / 2) , (float) center.y - ((float) (monster.getHeight() + 19) / 2), monster.getWidth() + 19,monster.getHeight() + 19);
             }
 
         }
         else { // display an X for invalid place
 //            game.batch.setColor(1f, 1f, 1f, 0.5f); // Semi-transparent red X
-            game.batch.draw(redx, (float) center.x, (float) center.y, redx.getWidth(), redx.getHeight());
+            game.batch.draw(redx, (float) center.x - ((float) (redx.getWidth()) / 2), (float) center.y - ((float) (redx.getHeight()) / 2) , redx.getWidth(), redx.getHeight());
         }
 
         game.batch.setColor(1f, 1f, 1f, 1f); // Reset to normal

@@ -109,10 +109,10 @@ public class Board {
             SearchedCells.add(opCell);
             ToSearchCells.remove(opCell);
             HexBoard.remove(opCell);
-        }        
+        }
     }
 
-    public void moveAndCapture (HexCell start, int opPlayer, int newChainLength) { 
+    public void moveAndCapture (HexCell start, int opPlayer, int newChainLength) {
         HashSet<HexCell> SearchedCells = new HashSet<>();
         HashSet<HexCell> ToSearchCells = new HashSet<>();
         Piece startingPiece = new Piece(opPlayer, newChainLength);
@@ -158,7 +158,7 @@ public class Board {
                 if (piece.val == oppPlayer) {
                     System.out.println("Found a piece with value " + oppPlayer + "game is not over.");
                     gameOver = false;
-                    break; 
+                    break;
                 }
             }
             if (gameOver) {
@@ -181,9 +181,9 @@ public class Board {
         System.out.println("This is now player " + player.val);
     }
 
-    /* 
+    /*
     public void move(HexCell cell, int chain) {
-        Piece p = new Piece (player.val, chain); 
+        Piece p = new Piece (player.val, chain);
         this.HexBoard.put(cell, p);
         System.out.println("player " + HexBoard.get(cell).val + " added at location");
         System.out.println("player " + HexBoard.get(cell).val + " contains a chain of " + chainLength(cell, HexBoard.get(cell).val));
@@ -205,14 +205,14 @@ public class Board {
         int newChainLength;
 
         if (HexBoard.containsKey(cell)) {
-            System.out.println("Cell occupied by player " + HexBoard.get(cell));
+//            System.out.println("Cell occupied by player " + HexBoard.get(cell));
             return 0;
         }
 
         /*for (HexCell direction : directions) {
             HexCell neighborAdd = add(cell, direction);
             HexCell neighborSubtract = subtract(cell, direction);
-            
+
             if (HexBoard.containsKey(neighborAdd)) {
                 int neighborPlayerVal = HexBoard.get(neighborAdd).val;
                 if (neighborPlayerVal == player.val) {
@@ -229,11 +229,11 @@ public class Board {
                     return false;
                 }
             }
-            
+
         }*/
         newChainLength = chainLength(cell, player.val);
         if (newChainLength == 1) {
-            System.out.println("Cell is free to occupy.");
+//            System.out.println("Cell is free to occupy.");
             return newChainLength;
         } else {
             if (highestOppChain(cell, player.val) < newChainLength && highestOppChain(cell, player.val) != 0) {
