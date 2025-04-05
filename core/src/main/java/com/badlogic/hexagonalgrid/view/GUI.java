@@ -12,7 +12,9 @@ import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.HexagonalTiledMapRenderer;
+import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.hexagonalgrid.FractionalHexCube;
 import com.badlogic.hexagonalgrid.HexagonalGrid;
 import com.badlogic.hexagonalgrid.Layout;
 import com.badlogic.hexagonalgrid.Point;
@@ -26,6 +28,7 @@ public class GUI implements Screen {
     private HexagonalGrid game;
     private Controller controller;
     private Layout layout;
+    private Board board;
 
     private TiledMap tiledMap;
     private HexagonalTiledMapRenderer renderer;
@@ -37,6 +40,7 @@ public class GUI implements Screen {
     private Texture monsterTurn;
     private Texture background;
     private FitViewport viewport;
+    private Texture redx;
 
 
     private float mapPixelWidth;
@@ -47,9 +51,12 @@ public class GUI implements Screen {
     private SpriteBatch bgBatch;
 
     public GUI( HexagonalGrid game) {
+        this.board = new Board();
+
         this.game = game;
         float display_x = Gdx.graphics.getWidth();
         float display_y = Gdx.graphics.getHeight();
+
 
         bgCamera = new OrthographicCamera();
         bgViewport = new FitViewport(1366, 800, bgCamera);
@@ -106,6 +113,7 @@ public class GUI implements Screen {
         warlockTurn = new Texture("warlock_turn.png");
         monsterTurn = new Texture("goblin_turn.png");
         background = new Texture("bg.png");
+        redx = new Texture("red_x.png");
 
         this.controller = new Controller(camera, layout);
 
@@ -163,8 +171,47 @@ public class GUI implements Screen {
             game.batch.draw(monster,500,20,100,80);
         }
 
+        onHover();
         game.batch.end();
     }
+
+
+    public void onHover(){ // displays a transparent image of whos turn it is in the hexagon
+
+        Vector3 worldCoords = camera.unproject(new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0));
+
+        Point p = new Point(worldCoords.x, worldCoords.y);
+        FractionalHexCube frac = layout.pixelToHex(p);
+        HexCell c = frac.hexRound();
+
+        HexCell hoverCell = new HexCell(c.q, c.r, c.s);
+        int newChainVal = board.legal(hoverCell, Board.player);
+
+
+        Point center = layout.hexToPixel(hoverCell);
+        if(newChainVal > 0) {
+
+            // Set transparency to 50%
+            game.batch.setColor(1f, 1f, 1f, 0.5f); // RGB stays the same, alpha is 0.5
+
+            if (Board.player.val == 1) {
+                game.batch.draw(warlock, (float) center.x, (float) center.y, warlock.getWidth() + 15, warlock.getHeight() + 15);
+            }
+            if (Board.player.val == 2) {
+                game.batch.draw(monster, (float) center.x, (float) center.y, monster.getWidth() + 19, monster.getHeight() + 19);
+            }
+
+        }
+        else { // display an X for invalid place
+//            game.batch.setColor(1f, 1f, 1f, 0.5f); // Semi-transparent red X
+            game.batch.draw(redx, (float) center.x, (float) center.y, redx.getWidth(), redx.getHeight());
+        }
+
+        game.batch.setColor(1f, 1f, 1f, 1f); // Reset to normal
+
+    }
+
+
 
 
 
