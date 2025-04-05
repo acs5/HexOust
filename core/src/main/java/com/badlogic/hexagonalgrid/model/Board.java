@@ -209,6 +209,10 @@ public class Board {
             return 0;
         }
 
+        if (Math.abs(cell.q) + Math.abs(cell.r) + Math.abs(cell.s) > 12){
+            System.out.println("Outside Board");
+            return 0;
+        }
         /*for (HexCell direction : directions) {
             HexCell neighborAdd = add(cell, direction);
             HexCell neighborSubtract = subtract(cell, direction);
