@@ -3,6 +3,8 @@ package com.badlogic.hexagonalgrid.view;
 import java.util.Map;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
+import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -13,7 +15,13 @@ import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.HexagonalTiledMapRenderer;
 import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputListener;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.badlogic.hexagonalgrid.FractionalHexCube;
 import com.badlogic.hexagonalgrid.HexagonalGrid;
 import com.badlogic.hexagonalgrid.Layout;
@@ -50,6 +58,12 @@ public class GUI implements Screen {
     private FitViewport bgViewport;
     private SpriteBatch bgBatch;
 
+    private Stage uiStage;
+    private Texture exitTexture;
+    private Image exitImage;
+
+
+
     public GUI( HexagonalGrid game) {
         this.board = new Board();
 
@@ -59,13 +73,13 @@ public class GUI implements Screen {
 
 
         bgCamera = new OrthographicCamera();
-        bgViewport = new FitViewport(1366, 800, bgCamera);
+        bgViewport = new FitViewport(display_x, display_y, bgCamera);
         bgCamera.setToOrtho(false,display_x, display_y);
         bgCamera.update();
 
 
         camera = new OrthographicCamera();
-        viewport = new FitViewport(1366,800, camera);
+        viewport = new FitViewport(display_x,display_y, camera);
         camera.setToOrtho(false, display_x, display_y );
 
 
@@ -96,7 +110,7 @@ public class GUI implements Screen {
         layout = new Layout(
             Layout.flat,
             new Point(30.5, 32), // (32, 27.5)
-            new Point(305,385)                      // or set an offset if needed
+            new Point(305,385)                    //offset
         );
 
 
@@ -117,12 +131,48 @@ public class GUI implements Screen {
 
         this.controller = new Controller(camera, layout);
 
-        Gdx.input.setInputProcessor(controller);
     }
 
     @Override
     public void show() {
+        uiStage = new Stage(new ScreenViewport());
+        exitTexture = new Texture(Gdx.files.internal("Exit_Game.png"));
+        exitImage = new Image(exitTexture);
+        exitImage.setScale(0.4f);
 
+        exitImage.addListener(new InputListener() {
+            private boolean hovering = false;
+
+            @Override
+            public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+                if(button == Input.Buttons.LEFT) {
+                    Gdx.app.exit();
+                }
+                return true;
+            }
+
+            @Override
+            public void enter(InputEvent event, float x, float y, int pointer, Actor fromActor) {
+                if(!hovering) {
+                    hovering = true;
+                    exitImage.setScale(0.45f);
+                }
+            }
+
+            @Override
+            public void exit(InputEvent event, float x, float y, int pointer, Actor toActor) {
+                if(hovering) {
+                    hovering = false;
+                    exitImage.setScale(0.4f);
+                }
+            }
+        });
+
+        uiStage.addActor(exitImage);
+        InputMultiplexer multiplexer = new InputMultiplexer();
+        multiplexer.addProcessor(uiStage);
+        multiplexer.addProcessor(controller);
+        Gdx.input.setInputProcessor(multiplexer);
     }
 
     @Override
@@ -137,6 +187,9 @@ public class GUI implements Screen {
         // Fill the entire bgViewport with the background texture
         bgBatch.draw(background, 0, 0, bgViewport.getWorldWidth(), bgViewport.getWorldHeight());
         bgBatch.end();
+
+        uiStage.act();
+        uiStage.draw();
 
         viewport.apply();
         // Update the camera
@@ -173,6 +226,7 @@ public class GUI implements Screen {
             game.batch.draw(monster,500,20,100,80);
         }
 
+
         onHover();
         game.batch.end();
     }
@@ -204,10 +258,10 @@ public class GUI implements Screen {
             }
 
         }
-        else { // display an X for invalid place
-//            game.batch.setColor(1f, 1f, 1f, 0.5f); // Semi-transparent red X
-            game.batch.draw(redx, (float) center.x - ((float) (redx.getWidth()) / 2), (float) center.y - ((float) (redx.getHeight()) / 2) , redx.getWidth(), redx.getHeight());
-        }
+//        else { // display an X for invalid place
+////            game.batch.setColor(1f, 1f, 1f, 0.5f); // Semi-transparent red X
+//            game.batch.draw(redx, (float) center.x - ((float) (redx.getWidth()) / 2), (float) center.y - ((float) (redx.getHeight()) / 2) , redx.getWidth(), redx.getHeight());
+//        }
 
         game.batch.setColor(1f, 1f, 1f, 1f); // Reset to normal
 
@@ -221,6 +275,10 @@ public class GUI implements Screen {
     public void resize(int width, int height) {
         viewport.update(width, height);
         bgViewport.update(width, height);
+        uiStage.getViewport().update(width, height, true);
+        float buttonX = width - exitImage.getWidth() * exitImage.getScaleX() - 10;
+        float buttonY = height - exitImage.getHeight() * exitImage.getScaleY() - 10;
+        exitImage.setPosition(buttonX, buttonY);
     }
 
     @Override

@@ -210,7 +210,7 @@ public class Board {
         }
 
         if (Math.abs(cell.q) + Math.abs(cell.r) + Math.abs(cell.s) > 12){
-            System.out.println("Outside Board");
+//            System.out.println("Outside Board");
             return 0;
         }
         /*for (HexCell direction : directions) {

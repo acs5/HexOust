@@ -38,8 +38,8 @@ public class MainMenuScreen implements Screen {
 
 
 
-        float screenWidth = 1366;
-        float screenHeight = 800;
+        float screenWidth = Gdx.graphics.getWidth();
+        float screenHeight = Gdx.graphics.getHeight();
 
         float buttonWidth = new_game.getWidth() - 50;
         float buttonHeight = new_game.getHeight() - 50;
