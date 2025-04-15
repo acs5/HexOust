@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.audio.Sound;
 import groovy.console.ui.SystemOutputInterceptor;
 
 public class Board {
@@ -12,7 +14,8 @@ public class Board {
     public static Player player;
     public static Piece piece;
     static public ArrayList<HexCell> directions = new ArrayList<HexCell>(){{add(new HexCell(1, 0, -1)); add(new HexCell(1, -1, 0)); add(new HexCell(0, -1, 1));;}};
-
+    Sound goblinSound;
+    Sound humanSound;
     public static int getPlayer(HexCell hex){
         return HexBoard.get(hex).val;
     }
@@ -21,6 +24,8 @@ public class Board {
     public Board() {
         this.HexBoard = new HashMap<>();
         this.player = new Player(1);
+        goblinSound = Gdx.audio.newSound(com.badlogic.gdx.Gdx.files.internal("goblin_sound.mp3"));
+        humanSound = Gdx.audio.newSound(com.badlogic.gdx.Gdx.files.internal("human_sound.mp3"));
     }
 
     public int chainLength(HexCell start, int opPlayer) {
@@ -163,6 +168,11 @@ public class Board {
             }
             if (gameOver) {
                 System.out.println("Game is over, player " + opPlayer + " has won!");
+            }
+            if(player.val == 2){
+                humanSound.play();
+            }else{
+                goblinSound.play();
             }
         }
         if (!capturingMove) {

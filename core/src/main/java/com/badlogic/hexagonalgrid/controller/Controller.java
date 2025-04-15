@@ -1,6 +1,8 @@
 package com.badlogic.hexagonalgrid.controller;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputProcessor;
+import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.hexagonalgrid.FractionalHexCube;
@@ -12,14 +14,15 @@ import com.badlogic.hexagonalgrid.model.HexCell;
 public class Controller implements InputProcessor {
 
     private OrthographicCamera camera;
-
     private Layout layout;
-
     private Board board = new Board();
+
+    Sound moveSound;
 
     public Controller(OrthographicCamera camera, Layout layout) {
         this.camera = camera;
         this.layout = layout;
+        moveSound = Gdx.audio.newSound(Gdx.files.internal("move_sound.mp3"));
     }
 
     @Override
@@ -40,6 +43,7 @@ public class Controller implements InputProcessor {
 
         if(newChainVal > 0) {
             board.moveAndCapture(clickedCell, Board.player.val, newChainVal);
+            moveSound.play();
         }else{
             System.out.println("Cant place here");
         }
