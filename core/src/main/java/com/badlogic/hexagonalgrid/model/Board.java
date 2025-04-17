@@ -6,7 +6,6 @@ import java.util.HashSet;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.audio.Sound;
-import groovy.console.ui.SystemOutputInterceptor;
 
 public class Board {
     //hashmap to store the state of each cell with the cell coordinates as the key and the player type as the value
@@ -24,9 +23,10 @@ public class Board {
     public Board() {
         this.HexBoard = new HashMap<>();
         this.player = new Player(1);
-        goblinSound = Gdx.audio.newSound(com.badlogic.gdx.Gdx.files.internal("goblin_sound.mp3"));
-        humanSound = Gdx.audio.newSound(com.badlogic.gdx.Gdx.files.internal("human_sound.mp3"));
+
     }
+
+
 
     public int chainLength(HexCell start, int opPlayer) {
         HashSet<HexCell> SearchedCells = new HashSet<>();
@@ -159,6 +159,10 @@ public class Board {
             HexBoard.replace(opCell, replacement);
         }
         if (capturingMove) {
+
+            goblinSound = Gdx.audio.newSound(com.badlogic.gdx.Gdx.files.internal("goblin_sound.mp3"));
+            humanSound = Gdx.audio.newSound(com.badlogic.gdx.Gdx.files.internal("human_sound.mp3"));
+
             for (Piece piece : HexBoard.values()) {
                 if (piece.val == oppPlayer) {
                     System.out.println("Found a piece with value " + oppPlayer + "game is not over.");
