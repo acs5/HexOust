@@ -126,7 +126,7 @@ public class GUI implements Screen {
         monster = new Texture("Goblin.png");
         warlockTurn = new Texture("warlock_turn.png");
         monsterTurn = new Texture("goblin_turn.png");
-        background = new Texture("bg.png");
+        background = new Texture("bg.jpg");
         redx = new Texture("red_x.png");
 
         this.controller = new Controller(camera, layout, game);
@@ -155,7 +155,7 @@ public class GUI implements Screen {
             public void enter(InputEvent event, float x, float y, int pointer, Actor fromActor) {
                 if(!hovering) {
                     hovering = true;
-                    exitImage.setScale(0.45f);
+                    exitImage.setScale(0.42f);
                 }
             }
 
