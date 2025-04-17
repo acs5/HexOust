@@ -6,6 +6,9 @@ import java.util.HashSet;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.audio.Sound;
+import com.badlogic.hexagonalgrid.HexagonalGrid;
+import com.badlogic.hexagonalgrid.view.GameOverScreen;
+import com.badlogic.gdx.utils.Timer;
 
 public class Board {
     //hashmap to store the state of each cell with the cell coordinates as the key and the player type as the value
@@ -15,15 +18,17 @@ public class Board {
     static public ArrayList<HexCell> directions = new ArrayList<HexCell>(){{add(new HexCell(1, 0, -1)); add(new HexCell(1, -1, 0)); add(new HexCell(0, -1, 1));;}};
     Sound goblinSound;
     Sound humanSound;
+    Sound gameOverSound;
     public static int getPlayer(HexCell hex){
         return HexBoard.get(hex).val;
     }
+    private HexagonalGrid game;
 
     //constructor for board
-    public Board() {
+    public Board(HexagonalGrid game) {
+        this.game = game;
         this.HexBoard = new HashMap<>();
         this.player = new Player(1);
-
     }
 
 
@@ -171,7 +176,17 @@ public class Board {
                 }
             }
             if (gameOver) {
+                gameOverSound = Gdx.audio.newSound(com.badlogic.gdx.Gdx.files.internal("game_over.mp3"));
                 System.out.println("Game is over, player " + opPlayer + " has won!");
+                Gdx.input.setInputProcessor(null);
+                gameOverSound.play();
+                Timer.schedule(new Timer.Task() {
+                    @Override
+                    public void run () {                    // ← runs 1 second later
+                        game.setScreen(new GameOverScreen(game, opPlayer));
+                    }
+                }, 4f);
+                return;
             }
             if(player.val == 2){
                 humanSound.play();

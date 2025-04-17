@@ -65,7 +65,7 @@ public class GUI implements Screen {
 
 
     public GUI( HexagonalGrid game) {
-        this.board = new Board();
+        this.board = new Board(game);
 
         this.game = game;
         float display_x = Gdx.graphics.getWidth();
@@ -129,7 +129,7 @@ public class GUI implements Screen {
         background = new Texture("bg.png");
         redx = new Texture("red_x.png");
 
-        this.controller = new Controller(camera, layout);
+        this.controller = new Controller(camera, layout, game);
 
     }
 

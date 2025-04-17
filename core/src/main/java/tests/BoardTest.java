@@ -2,6 +2,7 @@ package tests;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.badlogic.hexagonalgrid.HexagonalGrid;
 import com.badlogic.hexagonalgrid.model.Board;
 import com.badlogic.hexagonalgrid.model.HexCell;
 import com.badlogic.hexagonalgrid.model.Piece;
@@ -20,14 +21,14 @@ import java.util.HashMap;
 public class BoardTest {
 
     private Board board;
-
+    private HexagonalGrid game;
     /**
      * Initializes the {@link Board} instance before each test.
      * Sets up the HexBoard map and sets the starting player to Player 1.
      */
     @BeforeEach
     public void setUp() {
-        board = new Board();
+        board = new Board(game);
         Board.HexBoard = new HashMap<>();
         Board.player = new Player(1);
     }

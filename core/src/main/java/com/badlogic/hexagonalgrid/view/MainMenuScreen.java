@@ -53,7 +53,7 @@ public class MainMenuScreen implements Screen {
         game.batch.draw(background, 0, 0, screenWidth, screenHeight);
         if(Gdx.input.getX() < x + buttonWidth && Gdx.input.getX() > x && screenHeight - Gdx.input.getY() < y + buttonHeight && screenHeight - Gdx.input.getY() > y) {
             game.batch.draw(new_game, x-5, y, buttonWidth+10, buttonHeight+10);
-            if(Gdx.input.isTouched()) {
+            if(Gdx.input.justTouched()) {
                 this.dispose();
                 Board.switchPlayer();
                 game.setScreen(new GUI(game));
@@ -64,7 +64,7 @@ public class MainMenuScreen implements Screen {
 
         if(Gdx.input.getX() < x + buttonWidth && Gdx.input.getX() > x && screenHeight - Gdx.input.getY() < y2 + buttonHeight && screenHeight - Gdx.input.getY() > y2) {
             game.batch.draw(exit_game, x-5, y2, buttonWidth+10, buttonHeight+10);
-            if (Gdx.input.isTouched()){
+            if (Gdx.input.justTouched()){
                 Gdx.app.exit();
             }
         }else{

@@ -6,6 +6,7 @@ import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.hexagonalgrid.FractionalHexCube;
+import com.badlogic.hexagonalgrid.HexagonalGrid;
 import com.badlogic.hexagonalgrid.Layout;
 import com.badlogic.hexagonalgrid.Point;
 import com.badlogic.hexagonalgrid.model.Board;
@@ -15,13 +16,13 @@ public class Controller implements InputProcessor {
 
     private OrthographicCamera camera;
     private Layout layout;
-    private Board board = new Board();
-
+    private Board board;
     Sound moveSound;
 
-    public Controller(OrthographicCamera camera, Layout layout) {
+    public Controller(OrthographicCamera camera, Layout layout, HexagonalGrid game) {
         this.camera = camera;
         this.layout = layout;
+        this.board = new Board(game);
         moveSound = Gdx.audio.newSound(Gdx.files.internal("move_sound.mp3"));
     }
 
