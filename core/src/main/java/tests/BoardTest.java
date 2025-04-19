@@ -2,7 +2,7 @@ package tests;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import com.badlogic.hexagonalgrid.HexagonalGrid;
+import com.badlogic.hexagonalgrid.HexOust;
 import com.badlogic.hexagonalgrid.model.Board;
 import com.badlogic.hexagonalgrid.model.HexCell;
 import com.badlogic.hexagonalgrid.model.Piece;
@@ -12,20 +12,12 @@ import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
 
-/**
- * Unit tests for the {@link Board} class.
- * <p>
- * These tests verify core game logic such as chain detection, legality of moves,
- * board occupation, and player switching.
- */
+
 public class BoardTest {
 
     private Board board;
-    private HexagonalGrid game;
-    /**
-     * Initializes the {@link Board} instance before each test.
-     * Sets up the HexBoard map and sets the starting player to Player 1.
-     */
+    private HexOust game;
+
     @BeforeEach
     public void setUp() {
         board = new Board(game);
@@ -33,23 +25,13 @@ public class BoardTest {
         Board.player = new Player(1);
     }
 
-
-    /**
-     * Test case for checking if the cell is empty (unoccupied).
-     *
-     * @throws NullPointerException if the cell is not found on the board.
-     */
     @Test
     public void testOccupied_CellIsEmpty() {
         HexCell cell = new HexCell(0, 0, 0);
         assertThrows(NullPointerException.class, () -> board.occupied(cell));
     }
 
-    /**
-     * Test case for checking if a cell is occupied by Player 1's piece.
-     *
-     * @return The result of the {@link Board#occupied} method when a piece is placed by Player 1.
-     */
+
     @Test
     public void testOccupied_CellIsOccupiedByPlayer1() {
         HexCell cell = new HexCell(0, 0, 0);
@@ -57,11 +39,7 @@ public class BoardTest {
         assertEquals(1, board.occupied(cell));
     }
 
-    /**
-     * Test case to verify chain length when only one piece occupies a cell.
-     *
-     * @return The result of the {@link Board#chainLength} method with a single piece.
-     */
+
     @Test
     public void testChainLength_SingleCell() {
         HexCell cell = new HexCell(0, 0, 0);
@@ -69,11 +47,7 @@ public class BoardTest {
         assertEquals(1, board.chainLength(cell, 1));
     }
 
-    /**
-     * Test case to verify chain length with two connected pieces.
-     *
-     * @return The result of the {@link Board#chainLength} method with two connected pieces.
-     */
+
     @Test
     public void testChainLength_TwoConnectedCells() {
         HexCell cell1 = new HexCell(0, 0, 0);
@@ -83,11 +57,7 @@ public class BoardTest {
         assertEquals(2, board.chainLength(cell1, 1));
     }
 
-    /**
-     * Test case for finding the highest opponent chain length when there is no opponent's piece.
-     *
-     * @return The result of the {@link Board#highestOppChain} method when there is no opponent's chain.
-     */
+
     @Test
     public void testHighestOppChain_NoOpponent() {
         HexCell cell = new HexCell(0, 0, 0);
@@ -95,11 +65,7 @@ public class BoardTest {
         assertEquals(0, board.highestOppChain(cell, 1));
     }
 
-    /**
-     * Test case for finding the highest opponent chain length when there is an opponent's chain.
-     *
-     * @return The result of the {@link Board#highestOppChain} method with an opponent's chain.
-     */
+
     @Test
     public void testHighestOppChain_WithOpponentChain() {
         HexCell playerCell = new HexCell(0, 0, 0);
@@ -109,12 +75,7 @@ public class BoardTest {
         assertEquals(3, board.highestOppChain(playerCell, 1));
     }
 
-    /**
-     * Test case to check if a given cell is legal for a move.
-     * A cell is legal if it is free and within the bounds.
-     *
-     * @return The result of the {@link Board#legal} method when a cell is free.
-     */
+
     @Test
     public void testLegal_ValidFreeCell() {
         HexCell cell = new HexCell(0, 0, 0);
@@ -122,20 +83,7 @@ public class BoardTest {
         assertEquals(1, board.legal(cell, player));
     }
 
-    // Uncomment this test if the method is fully implemented
-    // @Test
-    // public void testLegal_CellOutOfBounds() {
-    //     HexCell cell = new HexCell(5, 5, 5);
-    //     Player player = new Player(1);
-    //     assertEquals(0, board.legal(cell, player));
-    // }
 
-    /**
-     * Test case for switching the player turn.
-     * Verifies if the current player changes correctly.
-     *
-     * @return The result of the {@link Board#switchPlayer} method.
-     */
     @Test
     public void testSwitchPlayer() {
         Board.player = new Player(1);

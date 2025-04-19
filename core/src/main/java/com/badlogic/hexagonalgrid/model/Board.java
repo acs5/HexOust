@@ -6,7 +6,7 @@ import java.util.HashSet;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.audio.Sound;
-import com.badlogic.hexagonalgrid.HexagonalGrid;
+import com.badlogic.hexagonalgrid.HexOust;
 import com.badlogic.hexagonalgrid.view.GameOverScreen;
 import com.badlogic.gdx.utils.Timer;
 
@@ -22,10 +22,10 @@ public class Board {
     public static int getPlayer(HexCell hex){
         return HexBoard.get(hex).val;
     }
-    private HexagonalGrid game;
+    private HexOust game;
 
     //constructor for board
-    public Board(HexagonalGrid game) {
+    public Board(HexOust game) {
         this.game = game;
         this.HexBoard = new HashMap<>();
         this.player = new Player(1);

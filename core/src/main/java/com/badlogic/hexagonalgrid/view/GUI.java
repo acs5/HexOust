@@ -23,7 +23,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.badlogic.hexagonalgrid.FractionalHexCube;
-import com.badlogic.hexagonalgrid.HexagonalGrid;
+import com.badlogic.hexagonalgrid.HexOust;
 import com.badlogic.hexagonalgrid.Layout;
 import com.badlogic.hexagonalgrid.Point;
 import com.badlogic.hexagonalgrid.controller.Controller;
@@ -33,7 +33,7 @@ import com.badlogic.hexagonalgrid.model.Piece;
 
 public class GUI implements Screen {
 
-    private HexagonalGrid game;
+    private HexOust game;
     private Controller controller;
     private Layout layout;
     private Board board;
@@ -64,7 +64,7 @@ public class GUI implements Screen {
 
 
 
-    public GUI( HexagonalGrid game) {
+    public GUI( HexOust game) {
         this.board = new Board(game);
 
         this.game = game;
@@ -109,8 +109,8 @@ public class GUI implements Screen {
 
         layout = new Layout(
             Layout.flat,
-            new Point(30.5, 32), // (32, 27.5)
-            new Point(305,385)                    //offset
+            new Point(30.5, 32),
+            new Point(305,385)
         );
 
 

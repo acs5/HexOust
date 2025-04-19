@@ -5,21 +5,21 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.utils.viewport.FitViewport;
-import com.badlogic.hexagonalgrid.HexagonalGrid;
+import com.badlogic.hexagonalgrid.HexOust;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.hexagonalgrid.model.Board;
 
 
 public class MainMenuScreen implements Screen {
 
-    private HexagonalGrid game;
+    private HexOust game;
     private Texture background;
     private Texture new_game;
     private Texture exit_game;
 
     private OrthographicCamera camera;
     private FitViewport viewport;
-    public MainMenuScreen(HexagonalGrid game) {
+    public MainMenuScreen(HexOust game) {
         this.game = game;
         new_game = new Texture("New_Game.png");
         exit_game = new Texture("Exit_Game.png");

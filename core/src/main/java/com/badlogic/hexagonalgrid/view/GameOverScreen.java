@@ -1,26 +1,23 @@
 package com.badlogic.hexagonalgrid.view;
 
-import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
-import com.badlogic.hexagonalgrid.HexagonalGrid;
-import com.badlogic.hexagonalgrid.model.Board;
+import com.badlogic.hexagonalgrid.HexOust;
 
 public class GameOverScreen implements Screen {
     private Texture background;
     private Texture mainMenu;
     private Texture exit_game;
-    private HexagonalGrid game;
+    private HexOust game;
     private final OrthographicCamera cam;
     private final Viewport viewport;
 
-    public GameOverScreen(HexagonalGrid game, int player) {
+    public GameOverScreen(HexOust game, int player) {
         this.game = game;
         cam = new OrthographicCamera();
         viewport = new FitViewport(1366, 800, cam);
