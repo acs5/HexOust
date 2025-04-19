@@ -7,6 +7,7 @@ import com.badlogic.hexagonalgrid.model.Board;
 import com.badlogic.hexagonalgrid.model.HexCell;
 import com.badlogic.hexagonalgrid.model.Piece;
 import com.badlogic.hexagonalgrid.model.Player;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -23,6 +24,10 @@ public class BoardTest {
         board = new Board(game);
         Board.HexBoard = new HashMap<>();
         Board.player = new Player(1);
+    }
+    @AfterEach
+    void tearDown() {
+        Board.HexBoard.clear();
     }
 
     @Test
