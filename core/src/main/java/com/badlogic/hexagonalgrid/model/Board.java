@@ -273,7 +273,7 @@ public class Board {
             return newChainLength;
         } else {
             if (highestOppChain(cell, player.val) < newChainLength && highestOppChain(cell, player.val) != 0) {
-                System.out.println("Cell is free to occupy, capturing move");
+
                 return newChainLength;
             } else {
                 return 0;
