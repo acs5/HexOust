@@ -2,6 +2,7 @@ package com.badlogic.hexagonalgrid.view;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.utils.viewport.FitViewport;
@@ -17,6 +18,8 @@ public class MainMenuScreen implements Screen {
     private Texture new_game;
     private Texture exit_game;
 
+    public static Music backgroundMusic;
+
     private OrthographicCamera camera;
     private FitViewport viewport;
     public MainMenuScreen(HexOust game) {
@@ -24,11 +27,15 @@ public class MainMenuScreen implements Screen {
         new_game = new Texture("New_Game.png");
         exit_game = new Texture("Exit_Game.png");
         background = new Texture("menuBG.png");
+
+        backgroundMusic = Gdx.audio.newMusic(Gdx.files.internal("ghost_soundtrack.mp3"));
+        backgroundMusic.setLooping(true);
+        backgroundMusic.setVolume(0.2f);
     }
 
     @Override
     public void show() {
-
+        if(!backgroundMusic.isPlaying()) backgroundMusic.play();
     }
 
     @Override
@@ -99,5 +106,6 @@ public class MainMenuScreen implements Screen {
     public void dispose() {
         new_game.dispose();
         exit_game.dispose();
+        backgroundMusic.dispose();
     }
 }

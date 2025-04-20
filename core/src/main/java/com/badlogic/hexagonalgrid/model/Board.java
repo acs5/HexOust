@@ -10,6 +10,7 @@ import com.badlogic.hexagonalgrid.HexOust;
 import com.badlogic.hexagonalgrid.view.GUI;
 import com.badlogic.hexagonalgrid.view.GameOverScreen;
 import com.badlogic.gdx.utils.Timer;
+import com.badlogic.hexagonalgrid.view.MainMenuScreen;
 
 public class Board {
     //hashmap to store the state of each cell with the cell coordinates as the key and the player type as the value
@@ -20,9 +21,6 @@ public class Board {
     Sound goblinSound;
     Sound humanSound;
     Sound gameOverSound;
-    public static int getPlayer(HexCell hex){
-        return HexBoard.get(hex).val;
-    }
     private HexOust game;
     private GUI gui;
 
@@ -182,8 +180,9 @@ public class Board {
                 gameOverSound = Gdx.audio.newSound(com.badlogic.gdx.Gdx.files.internal("game_over.mp3"));
                 System.out.println("Game is over, player " + opPlayer + " has won!");
                 Gdx.input.setInputProcessor(null);
+                MainMenuScreen.backgroundMusic.stop();
                 gui.setGameOver(true);
-                gameOverSound.play();
+                gameOverSound.play(0.2f);
                 Timer.schedule(new Timer.Task() {
                     @Override
                     public void run () {

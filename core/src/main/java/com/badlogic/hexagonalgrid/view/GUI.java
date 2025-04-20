@@ -30,6 +30,8 @@ import com.badlogic.hexagonalgrid.controller.Controller;
 import com.badlogic.hexagonalgrid.model.Board;
 import com.badlogic.hexagonalgrid.model.HexCell;
 import com.badlogic.hexagonalgrid.model.Piece;
+import static com.badlogic.hexagonalgrid.view.MainMenuScreen.backgroundMusic;
+
 
 public class GUI implements Screen {
 
@@ -140,6 +142,7 @@ public class GUI implements Screen {
 
     @Override
     public void show() {
+        if(!backgroundMusic.isPlaying()) backgroundMusic.play();
         uiStage = new Stage(new ScreenViewport());
         exitTexture = new Texture(Gdx.files.internal("Exit_Game.png"));
         exitImage = new Image(exitTexture);
