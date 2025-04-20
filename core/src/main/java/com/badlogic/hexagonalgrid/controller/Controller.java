@@ -11,6 +11,7 @@ import com.badlogic.hexagonalgrid.Layout;
 import com.badlogic.hexagonalgrid.Point;
 import com.badlogic.hexagonalgrid.model.Board;
 import com.badlogic.hexagonalgrid.model.HexCell;
+import com.badlogic.hexagonalgrid.view.GUI;
 
 public class Controller implements InputProcessor {
 
@@ -19,10 +20,10 @@ public class Controller implements InputProcessor {
     private Board board;
     Sound moveSound;
 
-    public Controller(OrthographicCamera camera, Layout layout, HexOust game) {
+    public Controller(OrthographicCamera camera, Layout layout, HexOust game, GUI gui) {
         this.camera = camera;
         this.layout = layout;
-        this.board = new Board(game);
+        this.board = new Board(game, gui);
         moveSound = Gdx.audio.newSound(Gdx.files.internal("move_sound.mp3"));
     }
 

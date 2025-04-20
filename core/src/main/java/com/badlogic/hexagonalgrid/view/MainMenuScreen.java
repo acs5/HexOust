@@ -44,9 +44,9 @@ public class MainMenuScreen implements Screen {
         float buttonWidth = new_game.getWidth() - 50;
         float buttonHeight = new_game.getHeight() - 50;
 
-        float x = (screenWidth - buttonWidth) / 2;  // Center X
-        float y = (screenHeight - buttonHeight) / 2 - 180; // Center Y
-        float y2 = (screenHeight - buttonHeight) / 4 - 100; // Center Y
+        float x = (screenWidth - buttonWidth) / 2;
+        float y = (screenHeight - buttonHeight) / 2 - 180;
+        float y2 = (screenHeight - buttonHeight) / 4 - 100;
 
 
         game.batch.begin();

@@ -47,6 +47,7 @@ public class GUI implements Screen {
     private Texture warlockTurn;
     private Texture monsterTurn;
     private Texture background;
+    private Texture gameOverPng;
     private FitViewport viewport;
     private Texture redx;
 
@@ -61,11 +62,14 @@ public class GUI implements Screen {
     private Stage uiStage;
     private Texture exitTexture;
     private Image exitImage;
+    public boolean gameOver = false;
 
-
+    public void setGameOver(boolean gameOver) {
+        this.gameOver = gameOver;
+    }
 
     public GUI( HexOust game) {
-        this.board = new Board(game);
+        this.board = new Board(game, this);
 
         this.game = game;
         float display_x = Gdx.graphics.getWidth();
@@ -128,8 +132,9 @@ public class GUI implements Screen {
         monsterTurn = new Texture("goblin_turn.png");
         background = new Texture("bg.jpg");
         redx = new Texture("red_x.png");
+        gameOverPng = new Texture("gameover.png");
 
-        this.controller = new Controller(camera, layout, game);
+        this.controller = new Controller(camera, layout, game, this);
 
     }
 
@@ -226,10 +231,14 @@ public class GUI implements Screen {
             game.batch.draw(monster,500,20,100,80);
         }
 
-
+        if(gameOver){
+            game.batch.draw(gameOverPng,-10, 400);
+        }
         onHover();
+
         game.batch.end();
     }
+
 
 
     public void onHover(){ // displays a transparent image of whos turn it is in the hexagon
@@ -247,9 +256,8 @@ public class GUI implements Screen {
         Point center = layout.hexToPixel(hoverCell);
         if(newChainVal > 0) {
 
-            // Set transparency to 50%
-            game.batch.setColor(1f, 1f, 1f, 0.5f); // RGB stays the same, alpha is 0.5
 
+            game.batch.setColor(1f, 1f, 1f, 0.5f);
             if (Board.player.val == 1) {
                 game.batch.draw(warlock, (float) center.x - ((float) (warlock.getWidth() + 15) / 2)  , (float) center.y - ((float) (warlock.getHeight() + 15) / 2), warlock.getWidth() + 15,warlock.getHeight() + 15);
             }

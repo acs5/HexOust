@@ -7,6 +7,7 @@ import com.badlogic.hexagonalgrid.model.Board;
 import com.badlogic.hexagonalgrid.model.HexCell;
 import com.badlogic.hexagonalgrid.model.Piece;
 import com.badlogic.hexagonalgrid.model.Player;
+import com.badlogic.hexagonalgrid.view.GUI;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -18,10 +19,10 @@ public class BoardTest {
 
     private Board board;
     private HexOust game;
-
+    private GUI gui;
     @BeforeEach
     public void setUp() {
-        board = new Board(game);
+        board = new Board(game, gui);
         Board.HexBoard = new HashMap<>();
         Board.player = new Player(1);
     }
@@ -43,8 +44,6 @@ public class BoardTest {
         Board.HexBoard.put(cell, new Piece(1, 1));
         assertEquals(1, board.occupied(cell));
     }
-
-
 
 
     @Test

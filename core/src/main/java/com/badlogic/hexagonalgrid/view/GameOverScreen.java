@@ -54,9 +54,9 @@ public class GameOverScreen implements Screen {
         float buttonWidth = mainMenu.getWidth() - 50;
         float buttonHeight = mainMenu.getHeight() - 50;
 
-        float x = (screenWidth - buttonWidth) / 2;  // Center X
-        float y = (screenHeight - buttonHeight) / 2 - 150; // Center Y
-        float y2 = (screenHeight - buttonHeight) / 4 - 100; // Center Y
+        float x = (screenWidth - buttonWidth) / 2;
+        float y = (screenHeight - buttonHeight) / 2 - 150;
+        float y2 = (screenHeight - buttonHeight) / 4 - 100;
 
 
         game.batch.begin();

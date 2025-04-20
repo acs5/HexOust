@@ -7,6 +7,7 @@ import java.util.HashSet;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.hexagonalgrid.HexOust;
+import com.badlogic.hexagonalgrid.view.GUI;
 import com.badlogic.hexagonalgrid.view.GameOverScreen;
 import com.badlogic.gdx.utils.Timer;
 
@@ -23,10 +24,12 @@ public class Board {
         return HexBoard.get(hex).val;
     }
     private HexOust game;
+    private GUI gui;
 
     //constructor for board
-    public Board(HexOust game) {
+    public Board(HexOust game, GUI gui) {
         this.game = game;
+        this.gui = gui;
         this.HexBoard = new HashMap<>();
         this.player = new Player(1);
     }
@@ -179,10 +182,11 @@ public class Board {
                 gameOverSound = Gdx.audio.newSound(com.badlogic.gdx.Gdx.files.internal("game_over.mp3"));
                 System.out.println("Game is over, player " + opPlayer + " has won!");
                 Gdx.input.setInputProcessor(null);
+                gui.setGameOver(true);
                 gameOverSound.play();
                 Timer.schedule(new Timer.Task() {
                     @Override
-                    public void run () {                    // ← runs 1 second later
+                    public void run () {
                         game.setScreen(new GameOverScreen(game, opPlayer));
                     }
                 }, 4f);
