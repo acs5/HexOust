@@ -31,18 +31,20 @@ public class BoardTest {
     }
 
     @Test
-    public void testOccupied_CellIsEmpty() {
+    public void testOccupied_Empty() {
         HexCell cell = new HexCell(0, 0, 0);
         assertThrows(NullPointerException.class, () -> board.occupied(cell));
     }
 
 
     @Test
-    public void testOccupied_CellIsOccupiedByPlayer1() {
+    public void testOccupied_Occupied() {
         HexCell cell = new HexCell(0, 0, 0);
         Board.HexBoard.put(cell, new Piece(1, 1));
         assertEquals(1, board.occupied(cell));
     }
+
+
 
 
     @Test
@@ -52,9 +54,21 @@ public class BoardTest {
         assertEquals(1, board.chainLength(cell, 1));
     }
 
+    @Test
+    public void testRemoveCell() {
+        HexCell cell = new HexCell(0, 0, 0);
+        Piece piece = new Piece(1, 2);
+        Board.HexBoard.put(cell, piece);
+        assertEquals(1, board.occupied(cell));
+
+        Board.HexBoard.remove(cell); // Simulate removal
+        assertThrows(NullPointerException.class, () -> board.occupied(cell));
+    }
+
+
 
     @Test
-    public void testChainLength_TwoConnectedCells() {
+    public void testChainLength_TwoCells() {
         HexCell cell1 = new HexCell(0, 0, 0);
         HexCell cell2 = new HexCell(1, 0, -1);
         Board.HexBoard.put(cell1, new Piece(1, 1));
@@ -64,7 +78,7 @@ public class BoardTest {
 
 
     @Test
-    public void testHighestOppChain_NoOpponent() {
+    public void testHighestOppChain_FirstTurn() {
         HexCell cell = new HexCell(0, 0, 0);
         Board.HexBoard.put(cell, new Piece(1, 1));
         assertEquals(0, board.highestOppChain(cell, 1));
@@ -72,13 +86,14 @@ public class BoardTest {
 
 
     @Test
-    public void testHighestOppChain_WithOpponentChain() {
+    public void testHighestOppChain() {
         HexCell playerCell = new HexCell(0, 0, 0);
         HexCell opponentCell = new HexCell(1, 0, -1);
         Board.HexBoard.put(playerCell, new Piece(1, 1));
         Board.HexBoard.put(opponentCell, new Piece(2, 3));
         assertEquals(3, board.highestOppChain(playerCell, 1));
     }
+
 
 
     @Test
