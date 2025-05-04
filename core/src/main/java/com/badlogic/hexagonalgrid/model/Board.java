@@ -47,7 +47,7 @@ public class Board {
      * <p>
      * Uses a breath first search to itterate over the chain of cells starting from the current location.
      * Returns the chain length.
-     * </p> 
+     * </p>
      */
     public int chainLength(HexCell start, int opPlayer) {
         //hashset of searched cells
@@ -87,7 +87,7 @@ public class Board {
      * Uses a breath first search to itterate over the chain of cells starting from the current location.
      * When an adjacent opposing cell is found, the chain length to return is updated to be the highest chain length found.
      * Returns the highest chain length of the opposing player.
-     * </p> 
+     * </p>
      */
     public int highestOppChain(HexCell start, int opPlayer) {
         //hashset of searched cells
@@ -146,7 +146,7 @@ public class Board {
      * <p>
      * Uses a breath first search to itterate over the chain of cells starting from the current location.
      * Removes each cell from {@code HexBoard} after it has been visited.
-     * </p> 
+     * </p>
      */
     public void walkRemove (HexCell start, int opPlayer) {
         //hashset of searched cells
@@ -177,14 +177,14 @@ public class Board {
     }
 
     /**
-     * Called by {@link Controller}.
+     * Makes a move and check if game over
      *
      * <p>
      * Uses a breath first search to itterate over the chain of cells starting from the current location.
      * When a cell is visited its chain length is updated to store the new chainlength resulting from the move.
      * When an opposing cells is seen {@link #walkRemove} is called to remove the chain of the opposing player as a result of the move.
      * If the move is a capturing move and as a result the opposing player has no more pieces left stored in {@code HexBoard} the game is over.
-     * </p> 
+     * </p>
      */
     public void moveAndCapture (HexCell start, int opPlayer, int newChainLength) {
         //hashset of searched cells
@@ -198,7 +198,7 @@ public class Board {
         boolean gameOver = true;
         //boolean used to check if a move is a capturing move
         boolean capturingMove = false;
-        //integer storing the value of the opposing player 
+        //integer storing the value of the opposing player
         int oppPlayer;
         if (opPlayer == 1) {
             oppPlayer = 2;
@@ -275,7 +275,7 @@ public class Board {
                 goblinSound.play();
             }
         }
-        
+
         //if the move is not a capturing move, change the player whose turn it is
         if (!capturingMove) {
             switchPlayer();
@@ -283,16 +283,16 @@ public class Board {
     }
 
     /**
-     * Called by {@link BoardTest} to verify functionality of certain methods.
+     * Verify functionality of certain methods.
      * <p>
-     * check if a cell is occupied, returns the player object of who controlls the cell if occupied otherwise returns null if empty
+     * check if a cell is occupied, returns the player object of who controlls the cell if occupied otherwise returns null if empty. Only used in {@link tests.BoardTest}
      * </p>
      */
     public int occupied(HexCell cell) {
         return HexBoard.get(cell).val;
     }
 
-    
+
     /**
      * Called by {@link #moveAndCapture} to swap the current player.
      * <p>
@@ -326,7 +326,8 @@ public class Board {
     }
 
     /**
-     * Called by {@link Controller} {@link #touchDown} to verify legality of a move.
+     * Called by {@link com.badlogic.hexagonalgrid.controller.Controller} {@link com.badlogic.hexagonalgrid.controller.Controller#touchDown} to verify legality of a move.
+     *
      * <p>
      * returns an integer of 0 if the move is illegal, if the move is legal returns the length of the chain that the move would create.
      * checks to see if the cell is occupied or outside of the board as that is the most simple way to see an illegal move.
