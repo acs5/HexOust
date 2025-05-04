@@ -1,7 +1,15 @@
 package com.badlogic.hexagonalgrid.model;
 
-import java.util.ArrayList;
 import java.util.Objects;
+
+/**
+ * Information Storage Objects.
+ *
+ * <p>
+ *     Main key used in {@link Board}'s hashmap
+ *     Holds coordinate values of the piece.
+ * </p>
+ */
 
 public class HexCell {
     public final int q;
@@ -17,6 +25,9 @@ public class HexCell {
 //        if (Math.abs(q) + Math.abs(r) + Math.abs(s) > 12) throw new IllegalArgumentException("|q| + |r| + |s| must not exceed 12");
     }
 
+    /**
+     * Checks to see if the object given equal to the hexcell
+     */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
@@ -25,18 +36,21 @@ public class HexCell {
         return q == hexCell.q && r == hexCell.r && s == hexCell.s;
     }
 
+    /**
+     * returns the hashcode of the hexcell
+     */
     @Override
     public int hashCode() {
         return Objects.hash(q, r, s);
-    }
+    } 
+
+    /**
+     * Returns the value of the hexcell as a string
+     */
     @Override
     public String toString() {
         return "HexCell(" + q + "," + r + "," + s + ")";
     }
-    /*
-    public int length() {
-        return (int)((Math.abs(q) + Math.abs(r) + Math.abs(s)) / 2);
-    }
-    */
+
 }
 

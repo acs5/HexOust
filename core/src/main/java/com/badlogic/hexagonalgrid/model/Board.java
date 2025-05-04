@@ -12,6 +12,14 @@ import com.badlogic.hexagonalgrid.view.GameOverScreen;
 import com.badlogic.gdx.utils.Timer;
 import com.badlogic.hexagonalgrid.view.MainMenuScreen;
 
+/**
+ * Main logic engine.
+ *
+ * <ul>
+ *   <li>Stores all information on game state as cached data in the the hashmap.</li>
+ *   <li>Runs checks on legalities of moves and boardstates.</li>
+ * </ul>
+ */
 public class Board {
     //hashmap to store the state of each cell with the cell coordinates as the key and the player type as the value
     public static HashMap<HexCell, Piece> HexBoard;
@@ -33,12 +41,25 @@ public class Board {
     }
 
 
-
+    /**
+     * Called by {@link #legal}.
+     *
+     * <p>
+     * Uses a breath first search to itterate over the chain of cells starting from the current location.
+     * Returns the chain length.
+     * </p> 
+     */
     public int chainLength(HexCell start, int opPlayer) {
+        //hashset of searched cells
         HashSet<HexCell> SearchedCells = new HashSet<>();
+        //hashset of cells to search
         HashSet<HexCell> ToSearchCells = new HashSet<>();
+        //count to store the value of the chainlength
         int count = 0;
+        //adds the starting cell to the to search list
         ToSearchCells.add(start);
+        //as long as there are cells to search pull the next cell from the list of cells to search and add all neighboring cells that havent been searched and are controlled by
+        //the current player to the to search list, then remove the searched cell from the list and increment the chainlength count
         while (!ToSearchCells.isEmpty()) {
             HexCell opCell = ToSearchCells.iterator().next();
             for (HexCell direction : directions) {
@@ -55,21 +76,40 @@ public class Board {
             ToSearchCells.remove(opCell);
             count++;
         }
+        //returns the value of the chainlength
         return count;
     }
 
+    /**
+     * Called by {@link #legal}.
+     *
+     * <p>
+     * Uses a breath first search to itterate over the chain of cells starting from the current location.
+     * When an adjacent opposing cell is found, the chain length to return is updated to be the highest chain length found.
+     * Returns the highest chain length of the opposing player.
+     * </p> 
+     */
     public int highestOppChain(HexCell start, int opPlayer) {
+        //hashset of searched cells
         HashSet<HexCell> SearchedCells = new HashSet<>();
+        //hashset of cells to search
         HashSet<HexCell> ToSearchCells = new HashSet<>();
+        //count to store the value of the highest opposing chainlength
         int count = 0;
+        //temp count to compare the 2 chainlengths and find the greatest one
         int temp = 0;
+        //opposing players value
         int oppPlayer;
         if (opPlayer == 1) {
             oppPlayer = 2;
         } else {
             oppPlayer = 1;
         }
+        //start the itteration at the given starting cell
         ToSearchCells.add(start);
+        //as long as there are cells to search pull the next cell from the list of cells to search and add all neighboring cells that havent been searched and are controlled by
+        //the current player to the to search list, then remove the searched cell from the list
+        //all cells found of the opposing player have their chainlength checked and the highest chainlength found is returned
         while (!ToSearchCells.isEmpty()) {
             HexCell opCell = ToSearchCells.iterator().next();
             for (HexCell direction : directions) {
@@ -100,11 +140,24 @@ public class Board {
         return count;
     }
 
+    /**
+     * Called by {@link #moveAndCapture}.
+     *
+     * <p>
+     * Uses a breath first search to itterate over the chain of cells starting from the current location.
+     * Removes each cell from {@code HexBoard} after it has been visited.
+     * </p> 
+     */
     public void walkRemove (HexCell start, int opPlayer) {
+        //hashset of searched cells
         HashSet<HexCell> SearchedCells = new HashSet<>();
+        //hashset of cells to search
         HashSet<HexCell> ToSearchCells = new HashSet<>();
+        //start the itteration at the given starting cell
         ToSearchCells.add(start);
         System.out.println("Player " + opPlayer + " chain of length " + HexBoard.get(start).chain + " removed");
+        //as long as there are cells to search pull the next cell from the list of cells to search and add all neighboring cells that havent been searched and are controlled by
+        //the current player to the to search list, then remove the searched cell from the list and from the hexboard
         while (!ToSearchCells.isEmpty()) {
             HexCell opCell = ToSearchCells.iterator().next();
             for (HexCell direction : directions) {
@@ -123,20 +176,40 @@ public class Board {
         }
     }
 
+    /**
+     * Called by {@link Controller}.
+     *
+     * <p>
+     * Uses a breath first search to itterate over the chain of cells starting from the current location.
+     * When a cell is visited its chain length is updated to store the new chainlength resulting from the move.
+     * When an opposing cells is seen {@link #walkRemove} is called to remove the chain of the opposing player as a result of the move.
+     * If the move is a capturing move and as a result the opposing player has no more pieces left stored in {@code HexBoard} the game is over.
+     * </p> 
+     */
     public void moveAndCapture (HexCell start, int opPlayer, int newChainLength) {
+        //hashset of searched cells
         HashSet<HexCell> SearchedCells = new HashSet<>();
+        //hashset of cells to search
         HashSet<HexCell> ToSearchCells = new HashSet<>();
+        //generate a piece to add to the board at the location of the move
         Piece startingPiece = new Piece(opPlayer, newChainLength);
         HexBoard.put(start, startingPiece);
+        //boolean used to check if the game has ended
         boolean gameOver = true;
+        //boolean used to check if a move is a capturing move
         boolean capturingMove = false;
+        //integer storing the value of the opposing player 
         int oppPlayer;
         if (opPlayer == 1) {
             oppPlayer = 2;
         } else {
             oppPlayer = 1;
         }
+        //start the itteration at the given starting cell
         ToSearchCells.add(start);
+        //as long as there are cells to search pull the next cell from the list of cells to search and add all neighboring cells that havent been searched and are controlled by
+        //the current player to the to search list, then remove the searched cell from the list and from the hexboard, replacing them on the hexboard with a piece that has the updated chainlength
+        //if an opposing piece is seen during the itteration the move is a capturing move and walkRemove is called on the opposing piece to remove its chain from the board
         while (!ToSearchCells.isEmpty()) {
             HexCell opCell = ToSearchCells.iterator().next();
             Piece replacement = new Piece (opPlayer, newChainLength);
@@ -164,11 +237,14 @@ public class Board {
             ToSearchCells.remove(opCell);
             HexBoard.replace(opCell, replacement);
         }
+
+        //if the move is a capturing move play sound effects and check to see if the game is over
         if (capturingMove) {
 
             goblinSound = Gdx.audio.newSound(com.badlogic.gdx.Gdx.files.internal("goblin_sound.mp3"));
             humanSound = Gdx.audio.newSound(com.badlogic.gdx.Gdx.files.internal("human_sound.mp3"));
 
+            //itterate over the board to see if the opposing player has pieces on the board
             for (Piece piece : HexBoard.values()) {
                 if (piece.val == oppPlayer) {
                     System.out.println("Found a piece with value " + oppPlayer + "game is not over.");
@@ -176,6 +252,8 @@ public class Board {
                     break;
                 }
             }
+
+            //
             if (gameOver) {
                 gameOverSound = Gdx.audio.newSound(com.badlogic.gdx.Gdx.files.internal("game_over.mp3"));
                 System.out.println("Game is over, player " + opPlayer + " has won!");
@@ -197,41 +275,65 @@ public class Board {
                 goblinSound.play();
             }
         }
+        
+        //if the move is not a capturing move, change the player whose turn it is
         if (!capturingMove) {
             switchPlayer();
         }
     }
 
-    //check if a cell is occupied, returns the player object of who controlls the cell if occupied otherwise returns null if empty
+    /**
+     * Called by {@link BoardTest} to verify functionality of certain methods.
+     * <p>
+     * check if a cell is occupied, returns the player object of who controlls the cell if occupied otherwise returns null if empty
+     * </p>
+     */
     public int occupied(HexCell cell) {
         return HexBoard.get(cell).val;
     }
 
-    // changes player
+    
+    /**
+     * Called by {@link #moveAndCapture} to swap the current player.
+     * <p>
+     * changes the value of player from 1 to 2 or 2 to 1
+     * </p>
+     */
     public static void switchPlayer() {
         player.val = (player.val == 1) ? 2 : 1;
         System.out.println("This is now player " + player.val);
     }
 
-    /*
-    public void move(HexCell cell, int chain) {
-        Piece p = new Piece (player.val, chain);
-        this.HexBoard.put(cell, p);
-        System.out.println("player " + HexBoard.get(cell).val + " added at location");
-        System.out.println("player " + HexBoard.get(cell).val + " contains a chain of " + chainLength(cell, HexBoard.get(cell).val));
-        switchPlayer();
-    }
-    */
-
+    /**
+     * Called by {@link #chainLength} {@link #highestOppChain} {@link #moveAndCapture} {@link #walkRemove} to find adjacent occupied cells.
+     * <p>
+     * returns the value of the hexcell a after adding the hexcell b.
+     * </p>
+     */
     public HexCell add(HexCell a, HexCell b) {
         return new HexCell(a.q + b.q, a.r + b.r, a.s + b.s);
     }
 
+    /**
+     * Called by {@link #chainLength} {@link #highestOppChain} {@link #moveAndCapture} {@link #walkRemove} to find adjacent occupied cells.
+     * <p>
+     * returns the value of the hexcell a after subtracting the hexcell b.
+     * </p>
+     */
     public HexCell subtract(HexCell a, HexCell b)
     {
         return new HexCell(a.q - b.q, a.r - b.r, a.s - b.s);
     }
 
+    /**
+     * Called by {@link Controller} {@link #touchDown} to verify legality of a move.
+     * <p>
+     * returns an integer of 0 if the move is illegal, if the move is legal returns the length of the chain that the move would create.
+     * checks to see if the cell is occupied or outside of the board as that is the most simple way to see an illegal move.
+     * calls {@link #chainLength} to find the length of the chain the move would create, if it is 1 then the move is legal,
+     * if the chain is greater than 1 the highest opposing chain is then checked and if it is less than the chain length and greater than 0 the move is legal.
+     * </p>
+     */
     public int legal(HexCell cell, Player player) {
 
         int newChainLength;
@@ -245,28 +347,6 @@ public class Board {
 //            System.out.println("Outside Board");
             return 0;
         }
-        /*for (HexCell direction : directions) {
-            HexCell neighborAdd = add(cell, direction);
-            HexCell neighborSubtract = subtract(cell, direction);
-
-            if (HexBoard.containsKey(neighborAdd)) {
-                int neighborPlayerVal = HexBoard.get(neighborAdd).val;
-                if (neighborPlayerVal == player.val) {
-                    System.out.println("Adjacent cell " + neighborAdd + " occupied by your own piece, it has a chain length of " + HexBoard.get(neighborAdd).chain);
-                    return false;
-                }
-            }
-
-            // Check neighborSubtract
-            if (HexBoard.containsKey(neighborSubtract)) {
-                int neighborPlayerVal = HexBoard.get(neighborSubtract).val;
-                if (neighborPlayerVal == player.val) {
-                    System.out.println("Adjacent cell " + neighborAdd + " occupied by your own piece, it has a chain length of " + HexBoard.get(neighborSubtract).chain);
-                    return false;
-                }
-            }
-
-        }*/
         newChainLength = chainLength(cell, player.val);
         if (newChainLength == 1) {
 //            System.out.println("Cell is free to occupy.");
@@ -280,61 +360,4 @@ public class Board {
             }
         }
     }
-
-
-
-
 }
-
-//old logic for board using arraylists, swapped to hashmaps to reduce runtime
-/*
-   //check if arraylist contains the object meaning its occupied O(n) runtime will make faster
-    public int occupied(int q, int r, int s) {
-        if (HexBoard.contains(new HexCell (q, r, s, 1))) {
-            return 1;
-        } else {
-            if (HexBoard.contains(new HexCell (q, r, s, 2))) {
-                return 2;
-            } else {
-                return 0;
-            }
-        }
-    }
-
-    //if hex unoccupied generate new hex and add to array list
-    public void Move(int q, int r, int s, int p) {
-        if (this.occupied(q, r, s) != 0) {
-            HexBoard.add(new HexCell(q, r, s, p));
-        }
-    }*/
-/*
-import java.util.ArrayList;
-
-public class Board {
-    //array list of functioning hex's
-    public static ArrayList<HexCell> HexBoard = new ArrayList<HexCell>();
-
-    public Board() {
-        this.HexBoard = new ArrayList<HexCell>();
-    }
-
-   //check if arraylist contains the object meaning its occupied O(n) runtime will make faster
-    public int occupied(int q, int r, int s) {
-        if (HexBoard.contains(new HexCell (q, r, s, 1))) {
-            return 1;
-        } else {
-            if (HexBoard.contains(new HexCell (q, r, s, 2))) {
-                return 2;
-            } else {
-                return 0;
-            }
-        }
-    }
-
-    //if hex unoccupied generate new hex and add to array list
-    public void Move(int q, int r, int s, int p) {
-        if (this.occupied(q, r, s) != 0) {
-            HexBoard.add(new HexCell(q, r, s, p));
-        }
-    }
-*/

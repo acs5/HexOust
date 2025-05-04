@@ -1,6 +1,13 @@
 package com.badlogic.hexagonalgrid.model;
 
-//class player contains the value of the player 1 is humans 2 is monsters
+/**
+ * Used in {@link Board} for storing information.
+ *
+ * <p>
+ * Public variable used to track which players turn it is.
+ * Stored as an integer value of either 1 or 2.
+ * </p> 
+ */
 public class Player {
     public static int val;
     public Player(int val) {
