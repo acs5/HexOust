@@ -32,122 +32,191 @@ import com.badlogic.hexagonalgrid.model.HexCell;
 import com.badlogic.hexagonalgrid.model.Piece;
 import static com.badlogic.hexagonalgrid.view.MainMenuScreen.backgroundMusic;
 
-
+/**
+ * Main in‑game screen.
+ *
+ * <ul>
+ *   <li>Draws the hex map, pieces.</li>
+ *   <li>Forwards player input to the {@link Controller}.</li>
+ *   <li>Cleans up every resources when the screen is disposed.</li>
+ * </ul>
+ */
 public class GUI implements Screen {
 
+    //class objects
     private HexOust game;
     private Controller controller;
     private Layout layout;
     private Board board;
 
+    //Map
     private TiledMap tiledMap;
     private HexagonalTiledMapRenderer renderer;
-    private OrthographicCamera camera;
 
-    private Texture warlock;
-    private Texture monster;
-    private Texture warlockTurn;
-    private Texture monsterTurn;
-    private Texture background;
-    private Texture gameOverPng;
-    private FitViewport viewport;
-    private Texture redx;
+    //Textures
+    private Texture warlock,monster, warlockTurn, monsterTurn ;
+    private Texture background,gameOverPng, exitTexture;
 
-
-    private float mapPixelWidth;
-    private float mapPixelHeight;
-
-    private OrthographicCamera bgCamera;
+    //Cameras & Viewports
+    private OrthographicCamera camera  = new OrthographicCamera();
+    private OrthographicCamera bgCamera = new OrthographicCamera();;
     private FitViewport bgViewport;
-    private SpriteBatch bgBatch;
+    private FitViewport viewport;
 
+    //Background batch
+    private SpriteBatch bgBatch; // own batch for background; we reuse game.batch for rest
+
+    //Ui for exit Button
     private Stage uiStage;
-    private Texture exitTexture;
     private Image exitImage;
-    public boolean gameOver = false;
 
+    public boolean gameOver = false;
     public void setGameOver(boolean gameOver) {
         this.gameOver = gameOver;
     }
 
+    /**
+     * Sets up cameras, viewports and game‑logic helpers.
+     * @param game reference to the {@link HexOust} root, gives us the shared SpriteBatch
+     */
     public GUI( HexOust game) {
-        this.board = new Board(game, this);
-
         this.game = game;
+
         float display_x = Gdx.graphics.getWidth();
         float display_y = Gdx.graphics.getHeight();
 
-
-        bgCamera = new OrthographicCamera();
+        //Background viewport and camera used to fill background
         bgViewport = new FitViewport(display_x, display_y, bgCamera);
         bgCamera.setToOrtho(false,display_x, display_y);
         bgCamera.update();
 
-
-        camera = new OrthographicCamera();
+        //Board viewport and camera used to place board and pieces and used to center it with the screen
         viewport = new FitViewport(display_x,display_y, camera);
         camera.setToOrtho(false, display_x, display_y );
-
-
-
-        tiledMap = new TmxMapLoader().load("HexagonalGrid.tmx");
-
-        renderer = new HexagonalTiledMapRenderer(tiledMap);
-
-        TiledMapTileLayer layer = (TiledMapTileLayer) tiledMap.getLayers().get("Tile Layer 1");
-        for (int x = 0; x < layer.getWidth(); x++) {
-            for (int y = 0; y < layer.getHeight(); y++) {
-                TiledMapTileLayer.Cell cell = layer.getCell(x, y);
-
-                if (cell == null || cell.getTile() == null) {
-                    System.out.println("Tile at (" + x + ", " + y + ") is EMPTY");
-                } else {
-                    int tileID = cell.getTile().getId();
-                    System.out.println("Tile at (" + x + ", " + y + ") has TileID: " + tileID);
-                }
-            }
-        }
-        int mapWidthInTiles = layer.getWidth();
-        int mapHeightInTiles = layer.getHeight();
-
-        float tileWidth = layer.getTileWidth();   // from Tiled
-        float tileHeight = layer.getTileHeight(); // from Tiled
-
-        layout = new Layout(
-            Layout.flat,
-            new Point(30.5, 32),
-            new Point(305,385)
-        );
-
-
-        mapPixelWidth = mapWidthInTiles * tileWidth * 0.75f + (tileWidth * 0.25f);
-        mapPixelHeight = mapHeightInTiles * tileHeight;
-
-
-        camera.position.set(mapPixelWidth / 2f, mapPixelHeight / 2f, 0f);
         camera.update();
 
-        bgBatch = new SpriteBatch();
-        warlock = new Texture("warlock.png");
-        monster = new Texture("Goblin.png");
-        warlockTurn = new Texture("warlock_turn.png");
-        monsterTurn = new Texture("goblin_turn.png");
-        background = new Texture("bg.jpg");
-        redx = new Texture("red_x.png");
-        gameOverPng = new Texture("gameover.png");
-
-        this.controller = new Controller(camera, layout, game, this);
+        board = new Board(game, this);
+        layout = new Layout( Layout.flat, new Point(30.5, 32), new Point(305,385));
+        controller = new Controller(camera, layout, game, this);
 
     }
 
+    /**
+     * Called once when the {@link MainMenuScreen} switches to this screen.
+     *
+     * <p>
+     *     Loads textures, builds the board, creates the background batch,
+     *     constructs a Scene2D exit button, and registers the input multiplexer.
+     *     Also restarts background music.
+     * </p>
+     */
     @Override
     public void show() {
         if(!backgroundMusic.isPlaying()) backgroundMusic.play();
+
+        loadTextures();
+        buildMap();
+
+        bgBatch = new SpriteBatch();
+        exitButton();
+
+        InputMultiplexer multiplexer = new InputMultiplexer();
+        multiplexer.addProcessor(uiStage);
+        multiplexer.addProcessor(controller);
+        Gdx.input.setInputProcessor(multiplexer);
+    }
+
+    /**
+     * Render is executed each frame.
+     *
+     * <p>
+     *     Clears the back buffer, draws the background, board, and all
+     *     placed pieces ({@link #drawPieces()}). If {@code gameOver} is true, game over is
+     *     drawn. Also shows possible move of user depending on which tile they hover over
+     *     ({@link #onHover()})
+     * </p>
+     *
+     * @param delta time in seconds since the last frame
+     */
+    @Override
+    public void render(float delta) {
+        //Clear the back buffer.
+        Gdx.gl.glClearColor(0f, 0f, 0f, 1f);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+        bgViewport.apply();
+
+        bgBatch.setProjectionMatrix(bgCamera.combined);
+        bgBatch.begin();
+        // Fill the entire bgViewport with the background texture
+        bgBatch.draw(background, 0, 0, bgViewport.getWorldWidth(), bgViewport.getWorldHeight());
+        bgBatch.end();
+
+        viewport.apply();
+        renderer.setView(camera);
+        renderer.render();
+
+        game.batch.setProjectionMatrix(camera.combined);
+        game.batch.begin();
+
+        drawPieces();
+
+        if(gameOver){
+            game.batch.draw(gameOverPng,-10, 400);
+        }
+
+        onHover();
+
+        game.batch.end();
+
+        uiStage.act();
+        uiStage.draw();
+    }
+
+    /**
+     * Build board and centers it in the center of the screen
+     */
+    private void buildMap(){
+        tiledMap = new TmxMapLoader().load("HexagonalGrid.tmx");
+        renderer = new HexagonalTiledMapRenderer(tiledMap);
+        TiledMapTileLayer layer = (TiledMapTileLayer) tiledMap.getLayers().get("Tile Layer 1");
+        int mapWidthInTiles = layer.getWidth();
+        int mapHeightInTiles = layer.getHeight();
+        float tileWidth = layer.getTileWidth();   // from Tiled
+        float tileHeight = layer.getTileHeight(); // from Tiled
+
+        float mapPixelWidth = mapWidthInTiles * tileWidth * 0.75f + (tileWidth * 0.25f);
+        float mapPixelHeight = mapHeightInTiles * tileHeight;
+
+        camera.position.set(mapPixelWidth / 2f, mapPixelHeight / 2f, 0f);
+        camera.update();
+    }
+
+    /** Load every texture used by this screen. */
+    private void loadTextures() {
+        warlock      = new Texture("warlock.png");
+        monster      = new Texture("Goblin.png");
+        warlockTurn  = new Texture("warlock_turn.png");
+        monsterTurn  = new Texture("goblin_turn.png");
+        background   = new Texture("bg.jpg");
+        gameOverPng  = new Texture("gameover.png");
+        exitTexture  = new Texture("Exit_Game.png");
+    }
+
+
+    /**
+     * Make an exit button in the top right corner of the screen using Scene2D.
+     *<p>
+     *     Button resize when the user hover over it and will close game if
+     *     clicked.
+     *</p>
+     *
+     */
+    private void exitButton(){
+
         uiStage = new Stage(new ScreenViewport());
-        exitTexture = new Texture(Gdx.files.internal("Exit_Game.png"));
         exitImage = new Image(exitTexture);
         exitImage.setScale(0.4f);
-
         exitImage.addListener(new InputListener() {
             private boolean hovering = false;
 
@@ -177,41 +246,13 @@ public class GUI implements Screen {
         });
 
         uiStage.addActor(exitImage);
-        InputMultiplexer multiplexer = new InputMultiplexer();
-        multiplexer.addProcessor(uiStage);
-        multiplexer.addProcessor(controller);
-        Gdx.input.setInputProcessor(multiplexer);
+
     }
 
-    @Override
-    public void render(float v) {
-        Gdx.gl.glClearColor(0f, 0f, 0f, 1f);
-        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-
-        bgViewport.apply();
-        bgCamera.update();
-        bgBatch.setProjectionMatrix(bgCamera.combined);
-        bgBatch.begin();
-        // Fill the entire bgViewport with the background texture
-        bgBatch.draw(background, 0, 0, bgViewport.getWorldWidth(), bgViewport.getWorldHeight());
-        bgBatch.end();
-
-        uiStage.act();
-        uiStage.draw();
-
-        viewport.apply();
-        // Update the camera
-        camera.update();
-
-        // Render the map
-        renderer.setView(camera);
-        renderer.render();
-
-        game.batch.setProjectionMatrix(camera.combined);
-        game.batch.begin();
-
-
-
+    /**
+     * Draws all pieces that are placed into HashMap {@link Board#HexBoard} and draws players turn
+     */
+    private void drawPieces(){
         for(Map.Entry<HexCell, Piece> entry : Board.HexBoard.entrySet()) {
             HexCell cell = entry.getKey();
             int playerVal = Board.HexBoard.get(cell).val;
@@ -234,17 +275,12 @@ public class GUI implements Screen {
             game.batch.draw(monster,500,20,100,80);
         }
 
-        if(gameOver){
-            game.batch.draw(gameOverPng,-10, 400);
-        }
-        onHover();
-
-        game.batch.end();
     }
 
-
-
-    public void onHover(){ // displays a transparent image of whos turn it is in the hexagon
+    /**
+     * Displays a transparent image of who's turn it is in the hexagon
+     */
+    private void onHover(){ //
 
         Vector3 worldCoords = camera.unproject(new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0));
 
@@ -269,15 +305,10 @@ public class GUI implements Screen {
             }
 
         }
-//        else { // display an X for invalid place
-////            game.batch.setColor(1f, 1f, 1f, 0.5f); // Semi-transparent red X
-//            game.batch.draw(redx, (float) center.x - ((float) (redx.getWidth()) / 2), (float) center.y - ((float) (redx.getHeight()) / 2) , redx.getWidth(), redx.getHeight());
-//        }
 
         game.batch.setColor(1f, 1f, 1f, 1f); // Reset to normal
 
     }
-
 
 
 
@@ -307,8 +338,25 @@ public class GUI implements Screen {
 
     }
 
+    /**
+     * Dispose of all textures, batch, board, and Scene23 exitButton made in this screen
+     */
     @Override
     public void dispose() {
+        bgBatch.dispose();
+
+        warlock.dispose();
+        monster.dispose();
+        warlockTurn.dispose();
+        monsterTurn.dispose();
+        background.dispose();
+        gameOverPng.dispose();
+        exitTexture.dispose();
+
+        tiledMap.dispose();
+        renderer.dispose();
+
+        uiStage.dispose();
 
     }
 }

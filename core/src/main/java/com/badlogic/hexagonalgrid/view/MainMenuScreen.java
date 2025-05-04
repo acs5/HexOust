@@ -10,7 +10,14 @@ import com.badlogic.hexagonalgrid.HexOust;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.hexagonalgrid.model.Board;
 
-
+/**
+ * Main Menu screen giving user the option too:
+ *
+ * <ul>
+ *     <li>Start a new Game</li>
+ *     <li>Exit the Game</li>
+ * </ul>
+ */
 public class MainMenuScreen implements Screen {
 
     private HexOust game;
@@ -39,7 +46,7 @@ public class MainMenuScreen implements Screen {
     }
 
     @Override
-    public void render(float v) {
+    public void render(float delta) {
         Gdx.gl.glClearColor(0f, 0f, 0f, 1f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 

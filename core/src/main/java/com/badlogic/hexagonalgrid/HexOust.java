@@ -6,11 +6,12 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.hexagonalgrid.view.MainMenuScreen;
 
 
-/** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
+/** Main class were game starts and goes to {@link MainMenuScreen}*/
 public class HexOust extends Game {
-
+    /** Shared sprite batch so screens draw with the same instance. */
     public SpriteBatch batch;
 
+    /** Called once at app start‑up. */
     @Override
     public void create() {
         batch = new SpriteBatch();
@@ -22,10 +23,10 @@ public class HexOust extends Game {
         super.render();
     }
 
+    /** Free resources when the application exits. */
     @Override
     public void dispose() {
         batch.dispose();
     }
-
 
 }

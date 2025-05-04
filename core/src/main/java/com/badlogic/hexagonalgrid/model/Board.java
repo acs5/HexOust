@@ -180,7 +180,7 @@ public class Board {
                 gameOverSound = Gdx.audio.newSound(com.badlogic.gdx.Gdx.files.internal("game_over.mp3"));
                 System.out.println("Game is over, player " + opPlayer + " has won!");
                 Gdx.input.setInputProcessor(null);
-                MainMenuScreen.backgroundMusic.stop();
+                MainMenuScreen.backgroundMusic.dispose();
                 gui.setGameOver(true);
                 gameOverSound.play(0.2f);
                 Timer.schedule(new Timer.Task() {
