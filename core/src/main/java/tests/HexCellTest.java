@@ -5,7 +5,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-
+/**
+ * Testing HexCellTest
+ */
 public class HexCellTest {
 
     @Test

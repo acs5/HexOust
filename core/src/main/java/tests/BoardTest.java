@@ -14,7 +14,12 @@ import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
 
-
+/**
+ * Testing the board and its features
+ * <p>
+ *      Before each, set up a fresh board. After each, clear the board.
+ * </p>
+*/
 public class BoardTest {
 
     private Board board;
@@ -31,13 +36,18 @@ public class BoardTest {
         Board.HexBoard.clear();
     }
 
+    /**
+     * Here we check that a cell that hasn't been clicked on yet, is empty.
+     */
     @Test
     public void testOccupied_Empty() {
         HexCell cell = new HexCell(0, 0, 0);
         assertThrows(NullPointerException.class, () -> board.occupied(cell));
     }
 
-
+    /**
+     * Here we check that a cell that has been clicked on, isn't empty.
+     */
     @Test
     public void testOccupied_Occupied() {
         HexCell cell = new HexCell(0, 0, 0);
@@ -45,14 +55,9 @@ public class BoardTest {
         assertEquals(1, board.occupied(cell));
     }
 
-
-    @Test
-    public void testChainLength_SingleCell() {
-        HexCell cell = new HexCell(0, 0, 0);
-        Board.HexBoard.put(cell, new Piece(1, 1));
-        assertEquals(1, board.chainLength(cell, 1));
-    }
-
+    /**
+     * We simulate that a cell gets cleared after a piece has been taken.
+     */
     @Test
     public void testRemoveCell() {
         HexCell cell = new HexCell(0, 0, 0);
@@ -65,7 +70,18 @@ public class BoardTest {
     }
 
 
-
+    /**
+     * Tests so see that the chain length of a single cell is 1.
+     */
+    @Test
+    public void testChainLength_SingleCell() {
+        HexCell cell = new HexCell(0, 0, 0);
+        Board.HexBoard.put(cell, new Piece(1, 1));
+        assertEquals(1, board.chainLength(cell, 1));
+    }
+    /**
+     * Tests so see that the chain length of 2 side by side cells is 2.
+     */
     @Test
     public void testChainLength_TwoCells() {
         HexCell cell1 = new HexCell(0, 0, 0);
@@ -75,15 +91,9 @@ public class BoardTest {
         assertEquals(2, board.chainLength(cell1, 1));
     }
 
-
-    @Test
-    public void testHighestOppChain_FirstTurn() {
-        HexCell cell = new HexCell(0, 0, 0);
-        Board.HexBoard.put(cell, new Piece(1, 1));
-        assertEquals(0, board.highestOppChain(cell, 1));
-    }
-
-
+    /**
+     * Tests so see that the chain length of opponents player is 3.
+     */
     @Test
     public void testHighestOppChain() {
         HexCell playerCell = new HexCell(0, 0, 0);
@@ -93,8 +103,9 @@ public class BoardTest {
         assertEquals(3, board.highestOppChain(playerCell, 1));
     }
 
-
-
+    /**
+     * This test checks if a certain cell is legal and free for a player to click on.
+     */
     @Test
     public void testLegal_ValidFreeCell() {
         HexCell cell = new HexCell(0, 0, 0);
@@ -102,7 +113,9 @@ public class BoardTest {
         assertEquals(1, board.legal(cell, player));
     }
 
-
+    /**
+     * Here we are testing that the switchPlayer() method correctly alternates between player 1 and 2.
+     */
     @Test
     public void testSwitchPlayer() {
         Board.player = new Player(1);

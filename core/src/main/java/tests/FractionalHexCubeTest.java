@@ -5,6 +5,9 @@ import com.badlogic.hexagonalgrid.model.HexCell;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Testing FractionalHexCube
+ */
 public class FractionalHexCubeTest {
 
     @Test
