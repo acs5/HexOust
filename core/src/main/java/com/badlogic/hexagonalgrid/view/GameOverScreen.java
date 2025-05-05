@@ -117,6 +117,8 @@ public class GameOverScreen implements Screen {
 
     @Override
     public void dispose() {
-
+        mainMenu.dispose();
+        exit_game.dispose();
+        background.dispose();
     }
 }

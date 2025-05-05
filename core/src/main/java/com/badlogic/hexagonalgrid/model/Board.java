@@ -47,10 +47,10 @@ public class Board {
      * <p>
      * Called by {@link #legal}.
      * Uses a breath first search to itterate over the chain of cells starting from the current location.
-     * Returns the chain length.
      * </p>
      * @param start Cell the cell to start the chain from
      * @param opPlayer The active player whose cells are being searched
+     * @return Returns the chain length.
      */
     public int chainLength(HexCell start, int opPlayer) {
         //hashset of searched cells
@@ -90,10 +90,10 @@ public class Board {
      * Called by {@link #legal}.
      * Uses a breath first search to itterate over the chain of cells starting from the current location.
      * When an adjacent opposing cell is found, the chain length to return is updated to be the highest chain length found.
-     * Returns the highest chain length of the opposing player.
      * </p>
      * @param start Cell the cell to start the chain from
      * @param opPlayer The active player whose cells are being searched
+     * @return returns the highest chain length of the opposing player.
      */
     public int highestOppChain(HexCell start, int opPlayer) {
         //hashset of searched cells
@@ -296,9 +296,10 @@ public class Board {
     /**
      * Verify functionality of certain methods.
      * <p>
-     * check if a cell is occupied, returns the player object of who controlls the cell if occupied otherwise returns null if empty. Only used in {@link tests.BoardTest}
+     * check if a cell is occupied, returns the player object of who controls the cell if occupied otherwise returns null if empty. Only used in {@link tests.BoardTest}
      * </p>
      * @param cell the cell to check
+     * @return the player  of who controls the cell
      */
     public int occupied(HexCell cell) {
         return HexBoard.get(cell).val;
@@ -317,12 +318,14 @@ public class Board {
     }
 
     /**
-     * Returns the value of the hexcell a after adding the hexcell b
+     * Returns the value of the Hexcell a after adding the Hexcell b
      * <p>
      * Called by {@link #chainLength} {@link #highestOppChain} {@link #moveAndCapture} {@link #walkRemove} to find adjacent occupied cells.
      * </p>
-     * @param a the hexcell being added to 
+     * @param a the hexcell being added to
      * @param b the hexcell to add
+     *
+     * @return returns an added {@link HexCell}
      */
     public HexCell add(HexCell a, HexCell b) {
         return new HexCell(a.q + b.q, a.r + b.r, a.s + b.s);
@@ -335,6 +338,7 @@ public class Board {
      * </p>
      * @param a the hexcell being subtracted from
      * @param b the hexcell to subtract
+     * @return returns a subtracted {@link HexCell}
      */
     public HexCell subtract(HexCell a, HexCell b)
     {
@@ -349,6 +353,11 @@ public class Board {
      * Calls {@link #chainLength} to find the length of the chain the move would create, if it is 1 then the move is legal,
      * If the chain is greater than 1 the highest opposing chain is then checked and if it is less than the chain length and greater than 0 the move is legal.
      * </p>
+     *
+     * @param cell cell to check
+     * @param player current player
+     *
+     * @return returns an integer of 0 if the move is illegal, if the move is legal returns the length of the chain that the move would create.
      */
     public int legal(HexCell cell, Player player) {
 
